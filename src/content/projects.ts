@@ -115,7 +115,7 @@ export const projects: Project[] = [
     title: "Shawarma Ordering",
     subtitle: "Pickup ordering for a real shawarma shop",
     category: "Full-stack",
-    year: "2025 — 2026",
+    year: "2026",
     role: "Product design, frontend and backend",
     team: "Built for a local shawarma business",
     duration: "Ongoing",

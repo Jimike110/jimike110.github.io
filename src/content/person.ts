@@ -16,7 +16,6 @@ export const person = {
   availability: 'Open to software engineering roles and product collaborations',
   timeZone: 'Europe/Moscow',
   github: 'https://github.com/Jimike110',
-  habr: 'https://habr.com/ru/users/Jimike/',
   linkedin: 'https://www.linkedin.com/in/jimike/',
   telegram: 'https://t.me/jimikeCodes',
 }
@@ -24,6 +23,5 @@ export const person = {
 export const socials = [
   { label: 'GitHub', href: person.github, handle: '@Jimike110' },
   { label: 'LinkedIn', href: person.linkedin, handle: 'in/jimike' },
-  { label: 'Habr', href: person.habr, handle: 'ru/users/Jimike' },
   { label: 'Telegram', href: person.telegram, handle: '@jimikeCodes' },
 ]

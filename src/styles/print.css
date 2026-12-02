@@ -34,7 +34,7 @@
   }
 
   .resume-section {
-    break-inside: avoid;
+    /* break-inside: avoid; */
   }
 
   .resume-entry {
