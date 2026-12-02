@@ -1,0 +1,563 @@
+import type { Project } from "./types";
+
+export const projects: Project[] = [
+  {
+    slug: "itmo-connect",
+    title: "ITMO.Connect",
+    subtitle: "A safer way for students to ask for help",
+    category: "Product engineering",
+    year: "2026",
+    role: "Product design and full-stack engineering",
+    team: "Independent product concept for MY.ITMO",
+    duration: "Four months",
+    stack: [
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Go",
+      "PostgreSQL",
+      "JWT",
+      "Docker",
+    ],
+    cover: "/assets/projects/itmo-connect/requests.png",
+    coverAlt: "ITMO.Connect requests feed on a mobile screen",
+    coverFit: "wide",
+    coverSet: [
+      "/assets/projects/itmo-connect/thread.png",
+      "/assets/projects/itmo-connect/requests.png",
+      "/assets/projects/itmo-connect/directory.png",
+    ],
+    galleryFit: "phone",
+    gallery: [
+      {
+        src: "/assets/projects/itmo-connect/chats.png",
+        alt: "ITMO.Connect private conversations list",
+        caption: "Private threads, with identity reveal as a choice",
+      },
+      {
+        src: "/assets/projects/itmo-connect/directory.png",
+        alt: "ITMO.Connect student directory search",
+        caption: "A directory of people, not just usernames",
+      },
+      {
+        src: "/assets/projects/itmo-connect/thread.png",
+        alt: "ITMO.Connect identity reveal chat interface",
+        caption: "The moment an anonymous conversation becomes a real one",
+      },
+    ],
+    summary:
+      "A mobile-first space where ITMO students can ask for help without putting their name on it — and decide later whether to reveal who they are.",
+    overview:
+      "ITMO.Connect is a concept for a support layer inside MY.ITMO. Students post requests for help — academic, practical or everyday — and reply to each other either openly or anonymously. When two people want to continue the conversation, a private thread opens and either side can choose to reveal their identity.",
+    problem:
+      "Asking for help inside a large university is socially expensive. A student who is struggling with a course, looking for a roommate or needing advice may not want their name attached to the question. Existing chats are built around identity, so the safest option is often to stay quiet.",
+    constraints: [
+      "Had to run inside the MY.ITMO WebView, so no app-store install and no separate account.",
+      "Mobile-first layout with a small viewport and one-handed navigation.",
+      "Anonymity had to be a real system boundary, not a visual toggle.",
+      "The MVP needed to ship without persistent WebSocket infrastructure.",
+    ],
+    approach: [
+      "Built the product around one decision: post openly or anonymously, then choose later whether to reveal identity.",
+      "Split the system into requests, threads, people and moderation, each with its own data boundary.",
+      "Used five-second polling for conversations so the MVP could ship without a realtime service.",
+      "Made the anonymous profile a first-class entity with its own display name, avatar and history.",
+      "Kept moderation visible without turning the product into a reporting tool.",
+    ],
+    technicalDecisions: [
+      {
+        title: "JWT handoff through the WebView URL",
+        body: "MY.ITMO passes a signed token into the WebView. The client stores it, strips it from the address bar and uses it for every API call. No second login screen.",
+      },
+      {
+        title: "Anonymity enforced on the server",
+        body: "The client never receives the author identity for an anonymous request. The API decides what is safe to return, which means a curious client cannot simply read the hidden field.",
+      },
+      {
+        title: "Polling before realtime",
+        body: "A five-second poll kept the MVP deployable while leaving a clean seam for WebSockets later. The trade-off was latency, not architecture.",
+      },
+    ],
+    implementation: [
+      "React 18 and TypeScript SPA built with Vite, styled with Tailwind CSS.",
+      "TanStack Query and Axios for server state, caching and request lifecycle.",
+      "Go 1.21 REST API with gorilla/mux, JWT authentication and PostgreSQL 15.",
+      "Docker Compose for local PostgreSQL and repeatable development setup.",
+      "A pure client-side router, designed to be embedded rather than opened as a standalone site.",
+    ],
+    challenges: [
+      {
+        title: "Moderating anonymous content without breaking anonymity",
+        body: "Reports had to be actionable for moderators while keeping the author hidden from ordinary users. The answer was a separate moderation service with its own permissions and a report record that never leaks identity into the public API.",
+      },
+      {
+        title: "Keeping the WebView session stable",
+        body: "Reloads, token expiry and navigation inside an embedded browser all behave differently from a normal tab. The client had to recover the session without sending the student back to a login screen they could not complete.",
+      },
+    ],
+    results: [
+      "A working end-to-end prototype: authentication, anonymous requests, replies, private threads, directory search, profiles and moderation.",
+      "Ten designed screens covering discovery, requests, conversations, profiles and identity reveal.",
+      "The product has not been officially adopted by ITMO. It is a concept built to test whether a safer help-seeking flow could work inside MY.ITMO.",
+    ],
+    lessons: [
+      "Anonymity is a systems problem. A toggle is the easy part; the hard part is making sure every response, log and admin view respects the same rule.",
+      "The fastest realtime feature is sometimes the one you do not build. Polling let the product exist before the infrastructure did.",
+      "Designing inside someone else’s WebView changes almost every assumption about navigation and session length.",
+    ],
+    status: "Working prototype — not officially adopted by ITMO.",
+    next: "shawarma",
+    featured: true,
+  },
+  {
+    slug: "shawarma",
+    title: "Shawarma Ordering",
+    subtitle: "Pickup ordering for a real shawarma shop",
+    category: "Full-stack",
+    year: "2025 — 2026",
+    role: "Product design, frontend and backend",
+    team: "Built for a local shawarma business",
+    duration: "Ongoing",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Go",
+      "PostgreSQL",
+      "Docker",
+      "Playwright",
+      "Telegram Bot API",
+    ],
+    cover: "/assets/projects/shawarma/menu.jpg",
+    coverAlt: "Shawarma ordering menu with categories and product cards",
+    coverFit: "wide",
+    galleryFit: "wide",
+    gallery: [
+      {
+        src: "/assets/projects/shawarma/checkout.png",
+        alt: "Shawarma checkout and pickup details screen",
+        caption: "Checkout without an account: name, phone and a pickup time",
+      },
+      {
+        src: "/assets/projects/shawarma/kitchen.png",
+        alt: "Kitchen order queue dashboard",
+        caption: "The kitchen queue, not a spreadsheet",
+      },
+      {
+        src: "/assets/projects/shawarma/analytics.png",
+        alt: "Owner analytics dashboard",
+        caption: "Owner reporting across stores",
+      },
+    ],
+    summary:
+      "A pickup-ordering system for a real shawarma business: no customer accounts, no payment gateway, and no orders lost between a phone call and the kitchen.",
+    overview:
+      "Customers browse the menu, build an order, choose a pickup time and pay at the counter. They follow the order through a private tracking link instead of creating an account. Staff work from a kitchen queue; owners manage stores, staff access, menus and reports.",
+    problem:
+      "Small food businesses often take orders through phone calls and direct messages. Tickets get rewritten by hand, pickup times collide, and nobody has a reliable view of what is cooking or what was sold. The obvious fix — a marketplace app — takes away the shop’s relationship with its customers and charges for the privilege.",
+    constraints: [
+      "One business, one or more stores, with different staff permissions.",
+      "No online payment in the MVP; customers pay at the counter.",
+      "Customers must not need an account or an app install.",
+      "Russian interface, whole-ruble prices and Moscow business time.",
+      "The demo deployment is not the same thing as a production launch.",
+    ],
+    approach: [
+      "Replaced accounts with a private tracking link that only the customer and the shop can open.",
+      "Separated the customer storefront from the kitchen queue and the owner dashboard.",
+      "Modelled the order as an explicit state machine so every screen agrees on what happens next.",
+      "Added a Telegram bot and an Android kitchen build for staff who do not sit at a computer.",
+      "Documented production launch gates instead of pretending a demo deployment was finished infrastructure.",
+    ],
+    technicalDecisions: [
+      {
+        title: "Private links instead of customer accounts",
+        body: "A customer gets a tracking URL with an unguessable token. It is enough to follow an order and share it with whoever is collecting, without storing another password.",
+      },
+      {
+        title: "One API, three surfaces",
+        body: "The customer storefront, kitchen queue and owner dashboard share a Go HTTP API and PostgreSQL schema, so permissions and order state cannot drift between surfaces.",
+      },
+      {
+        title: "Docker Compose as the development contract",
+        body: "The full stack runs with one command. That kept onboarding, testing and demo deployments consistent across machines.",
+      },
+    ],
+    implementation: [
+      "React 19, TypeScript and Vite frontend with a mobile-first customer flow.",
+      "Go HTTP API with PostgreSQL, migrations, staff roles and store-level access.",
+      "Docker Compose for local development and Playwright end-to-end tests for the ordering path.",
+      "Optional Telegram customer app and test bot, plus a private Android kitchen APK.",
+      "Netlify and Neon demonstration deployment with a documented path to production infrastructure.",
+    ],
+    challenges: [
+      {
+        title: "Order state that survives real life",
+        body: "An order can be edited, delayed, partially prepared or collected by someone else. The state machine had to be strict enough for the kitchen and forgiving enough for the counter.",
+      },
+      {
+        title: "Privacy without an account",
+        body: "A tracking link is convenient, but it is also a secret. The system had to avoid leaking order details through predictable URLs or shared devices.",
+      },
+    ],
+    results: [
+      "A working demonstration deployment with menu, cart, checkout, tracking, kitchen queue, owner dashboard and analytics.",
+      "A test suite covering the ordering path, plus documented operational and production-readiness gaps.",
+      "A product built around the business that already exists, rather than a marketplace that asks it to change.",
+    ],
+    lessons: [
+      "The most useful feature for a small business is often the least glamorous one: a queue that everyone can see.",
+      "A demo deployment is a milestone, not a launch. Writing down the difference keeps the project honest.",
+      "Designing for one shop teaches you more about permissions and state than designing for a fictional million users.",
+    ],
+    links: [
+      {
+        label: "Live demonstration",
+        href: "https://shawarma-ordering.netlify.app/",
+      },
+    ],
+    status:
+      "Demonstration deployment. Production launch gates are documented in the repository.",
+    next: "smart-parking",
+    featured: true,
+  },
+  {
+    slug: "smart-parking",
+    title: "Smart Parking",
+    subtitle: "One scan instead of ten minutes of circling",
+    category: "Hackathon",
+    year: "2025",
+    role: "Frontend and product",
+    team: "Hackathon team — Sber × ITMO",
+    duration: "48 hours",
+    stack: [
+      "React 19",
+      "Ant Design",
+      "Redux Toolkit",
+      "TanStack Query",
+      "QR scanning",
+      "Express",
+      "JWT",
+    ],
+    summary:
+      "A hackathon answer to a mundane problem: what if entering and leaving a parking space took one scan, and the operator could see the whole lot in real time?",
+    overview:
+      "Smart Parking was built during a Sber hackathon at ITMO. The team designed a QR-based entry and exit flow, a live view of occupied and free spaces, and an operator interface for handling exceptions. I worked on the frontend and the product flow.",
+    problem:
+      "Drivers circle blocks looking for a space while operators rely on paper passes and manual counts. The information exists, but it is not shared between the person parking and the person running the lot.",
+    constraints: [
+      "Forty-eight hours, including design, implementation and a live demo.",
+      "A team with different strengths and no shared codebase beforehand.",
+      "QR codes had to work with ordinary phone cameras, not dedicated hardware.",
+      "The demo had to survive a room full of people and unreliable conference Wi-Fi.",
+    ],
+    approach: [
+      "Reduced the product to two moments that had to feel instant: entering and leaving.",
+      "Built the driver flow and the operator view as separate interfaces over the same parking state.",
+      "Used QR scanning as the bridge between the physical space and the record.",
+      "Kept the demo path short enough to explain in under a minute.",
+    ],
+    technicalDecisions: [
+      {
+        title: "QR as the only hardware assumption",
+        body: "A printed code and a phone camera are cheaper and more portable than sensors or barriers. The trade-off is that the operator still has to handle damaged codes and shared vehicles.",
+      },
+      {
+        title: "Redux for the operator session",
+        body: "The dashboard needed a predictable local model of the lot while the API caught up. Redux Toolkit made the state transitions explicit during a weekend build.",
+      },
+    ],
+    implementation: [
+      "React 19 and TypeScript frontend with Ant Design components.",
+      "Redux Toolkit for operator state and TanStack Query for server data.",
+      "QR scanning in the browser with html5-qrcode and react-qr-reader.",
+      "Express server with JWT authentication for the demo API.",
+    ],
+    challenges: [
+      {
+        title: "A demo that has to work once",
+        body: "Hackathon code is judged in the worst possible conditions. We kept a manual fallback for every QR scan so a failed camera would not end the presentation.",
+      },
+      {
+        title: "Designing for two audiences at once",
+        body: "Drivers need speed; operators need exceptions. The same parking record had to support both without turning into one overloaded screen.",
+      },
+    ],
+    results: [
+      "A top-three finish at the Sber hackathon as a team result.",
+      "A working driver flow, operator dashboard and QR-based entry and exit demo.",
+      "A clearer understanding of how much product work fits into forty-eight hours when the scope is honest.",
+    ],
+    lessons: [
+      "In a hackathon, the demo is a product requirement. Build the fallback before the flourish.",
+      "Physical-world software has to account for bad lighting, broken stickers and impatient people.",
+      "A narrow problem is easier to explain and easier to finish.",
+    ],
+    status: "Hackathon prototype.",
+    next: "beyond",
+    featured: true,
+  },
+  {
+    slug: "beyond",
+    title: "Beyond",
+    subtitle: "A mobile wallet built around the whole journey",
+    category: "Mobile",
+    year: "2025",
+    role: "Mobile product engineering",
+    team: "Independent product build",
+    stack: [
+      "React Native",
+      "Expo",
+      "expo-router",
+      "TypeScript",
+      "NativeWind",
+      "Expo LocalAuthentication",
+    ],
+    coverFit: "plate",
+    summary:
+      "A multi-screen mobile wallet built with Expo: send, receive, swap, track the market and complete identity checks without leaving the app.",
+    overview:
+      "Beyond is a React Native application built with Expo. It covers onboarding and authentication, a wallet home, on-chain and social sending, receiving, swaps, market browsing, transaction history, virtual cards, and a tiered KYC flow with bank accounts and security settings.",
+    problem:
+      "Crypto products often split one journey across several tools: a wallet, an exchange, a block explorer and a separate identity check. Each hand-off is a place where people stop.",
+    constraints: [
+      "Mobile-first, with native navigation and platform conventions.",
+      "Identity verification has several levels, each with different documents and states.",
+      "Sending has to support both wallet addresses and social handles.",
+      "Sensitive actions need device authentication, not just a password.",
+    ],
+    approach: [
+      "Mapped the full journey before building screens: onboarding → wallet → send or swap → history → profile and verification.",
+      "Used route groups so authentication, main tabs and KYC flows could evolve independently.",
+      "Treated KYC as a product flow with progress, not a form at the end.",
+      "Kept the visual system consistent across light and dark surfaces with NativeWind.",
+    ],
+    technicalDecisions: [
+      {
+        title: "File-based routing with route groups",
+        body: "Expo Router made the authentication, tab and verification flows explicit in the file tree, which kept navigation predictable as the app grew.",
+      },
+      {
+        title: "NativeWind for a shared design language",
+        body: "Utility styling kept the mobile screens consistent without a second component library, while still allowing platform-specific adjustments.",
+      },
+      {
+        title: "Device authentication for sensitive actions",
+        body: "Fingerprint and local authentication gate security settings and high-risk actions, so a borrowed unlocked phone is not enough.",
+      },
+    ],
+    implementation: [
+      "React Native and Expo 54 with expo-router and TypeScript.",
+      "NativeWind for styling and React Navigation for tab and stack structure.",
+      "Flows for onboarding, login, registration, OTP and password recovery.",
+      "Send flows for on-chain addresses and social handles, plus receive, swap and market screens.",
+      "KYC levels with document upload, selfie capture, BVN and NIN paths, bank accounts, 2FA and transaction limits.",
+    ],
+    challenges: [
+      {
+        title: "Verification is a maze, not a screen",
+        body: "Each KYC level depends on the previous one and can fail in different ways. The app needed a clear sense of progress even when the provider was slow or ambiguous.",
+      },
+      {
+        title: "Two ways to send money",
+        body: "A wallet address and a social handle are different mental models. The interface had to keep them separate without making one feel like the advanced option.",
+      },
+    ],
+    results: [
+      "A working multi-screen prototype covering onboarding, wallet, send, receive, swap, market, history, cards, KYC and security.",
+      "A reusable mobile design system built on Expo and NativeWind.",
+      "A clearer understanding of how much product surface a wallet actually needs before it feels trustworthy.",
+    ],
+    lessons: [
+      "Trust in a financial app is built in the boring states: loading, failure, confirmation and recovery.",
+      "Identity verification is part of the product experience, not a compliance screen bolted on at the end.",
+      "Mobile work forces you to decide what matters on one screen at a time.",
+    ],
+    status: "Working prototype across the main wallet and verification flows.",
+    next: "kamchatka",
+    featured: true,
+  },
+  {
+    slug: "kamchatka",
+    title: "Kamchatka Adventures",
+    subtitle: "A booking product for a place that sells itself",
+    category: "Product engineering",
+    year: "2025",
+    role: "Full-stack product engineering",
+    team: "Independent product build",
+    duration: "Six weeks",
+    stack: [
+      "React 18",
+      "TypeScript",
+      "Supabase",
+      "Hono",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    summary:
+      "A full booking experience for adventure tours in Kamchatka — catalogue, availability, cart, checkout and a customer account area, not just a landing page.",
+    overview:
+      "Kamchatka Adventures is a mobile-first travel booking product. Visitors browse tours by category, open a service, choose a time slot, add it to a cart and complete a booking. Signed-in customers get a dashboard for bookings, favourites, balance, referrals and settings.",
+    problem:
+      "Tour operators often sell through direct messages and spreadsheets. Availability is confirmed by hand, prices live in different places, and customers have no reliable way to see what they booked.",
+    constraints: [
+      "Mobile-first, because most travel research happens on a phone.",
+      "Russian and English content, with currency and language switching.",
+      "Bookings need time slots, not just a date.",
+      "The product needs an account area without making browsing require an account.",
+    ],
+    approach: [
+      "Separated browsing from booking: anyone can explore, but a booking has an owner.",
+      "Modelled services, time slots, cart and bookings as distinct objects rather than one long form.",
+      "Built a customer dashboard that answers the questions people actually have after paying: what did I book, when is it, and what is left?",
+      "Used a component system rather than bespoke screens for every state.",
+    ],
+    technicalDecisions: [
+      {
+        title: "Supabase for identity and data",
+        body: "Authentication, PostgreSQL and row-level access come from one platform, which kept the backend small enough for a solo build without pretending it was enterprise infrastructure.",
+      },
+      {
+        title: "Hono edge functions for the API layer",
+        body: "Booking logic that should not live in the client runs in small edge functions, close to the user and separate from the UI.",
+      },
+      {
+        title: "Cart before checkout",
+        body: "A cart made it possible to book more than one service in a single journey, and gave the product a natural place to handle pricing and availability together.",
+      },
+    ],
+    implementation: [
+      "React 18, TypeScript and Vite frontend with a mobile-first layout.",
+      "Tailwind CSS v4 and shadcn/ui components for the interface.",
+      "Supabase authentication, PostgreSQL data and storage.",
+      "Hono edge functions for the server-side booking flow.",
+      "Customer dashboard with bookings, favourites, balance, referrals, profile and settings.",
+    ],
+    challenges: [
+      {
+        title: "Availability is a conversation",
+        body: "A time slot is only real if the operator can honour it. The product had to show enough choice to be useful without promising inventory it could not guarantee.",
+      },
+      {
+        title: "A dashboard that earns its place",
+        body: "Account areas often become a list of empty tabs. Each tab had to answer a question a traveller would actually ask after booking.",
+      },
+    ],
+    results: [
+      "A complete booking flow from catalogue to confirmation, with a working customer dashboard.",
+      "A live demonstration deployment with authentication, cart, checkout and account management.",
+      "A product that treats a tour as inventory and a booking as a commitment, not a contact form.",
+    ],
+    lessons: [
+      "A booking product is mostly state: availability, holds, confirmation and cancellation.",
+      "Mobile-first is not a breakpoint. It changes what deserves to be on the first screen.",
+      "A small backend can still be a real backend if the boundaries are clear.",
+    ],
+    links: [
+      {
+        label: "Live demonstration",
+        href: "https://kamchatka-adventures.netlify.app/",
+      },
+    ],
+    status: "Live demonstration deployment.",
+    next: "avito",
+    featured: true,
+  },
+  {
+    slug: "avito",
+    title: "Engineering communication experiences at Avito",
+    subtitle: "Production frontend inside CRM Growth and Communications",
+    category: "Professional",
+    year: "2026",
+    role: "Software Developer",
+    team: "CRM Growth / Communications",
+    duration: "January — October 2026",
+    stack: ["React", "TypeScript", "Redux", "Go", "Kotlin"],
+    summary:
+      "Production work on the systems behind Avito’s communication channels: a notification-center migration, frontend state resilience, campaign experimentation and mobile usability.",
+    overview:
+      "From January to October 2026 I worked as a Software Developer in Avito’s CRM Growth and Communications team. The group builds systems behind messaging, campaign management and experimentation. My work focused on React and TypeScript frontend systems, in collaboration with backend engineers working in Go and Kotlin.",
+    problem:
+      "Communication systems accumulate complexity quietly. A notification center that began inside a monolith becomes hard to change; campaign state grows edge cases; experiments need labels, control groups and attribution that stay consistent across surfaces. None of this is visible to the user until it breaks.",
+    constraints: [
+      "Production code used by real people, with review and release process.",
+      "Work spanned frontend and backend boundaries, but ownership was shared.",
+      "Internal architecture, code and metrics cannot be published.",
+      "Changes had to preserve existing experiment behaviour and analytics.",
+    ],
+    approach: [
+      "Migrated the mobile Notification Center from a monolithic application into a separate microfrontend.",
+      "Improved complex frontend state handling: request deduplication, retries, resets, optimistic updates and stale data.",
+      "Worked on campaign A/B testing flows, preserving control-group parameters and handling experiment label changes.",
+      "Added campaign attribution to search analytics.",
+      "Improved long notification content with sticky actions and an iOS clipping fix.",
+      "Contributed to email-related user journeys and helped launch SBC widgets.",
+    ],
+    technicalDecisions: [
+      {
+        title: "A microfrontend with a clear boundary",
+        body: "The migration was not just a new bundle. The notification center needed its own release path and a contract with the host application that could survive independent deploys.",
+      },
+      {
+        title: "State that expects failure",
+        body: "Deduplication, retries and optimistic updates are not polish. They are how a notification surface stays coherent when the network and the backend disagree.",
+      },
+      {
+        title: "Experiments as data, not flags",
+        body: "Control groups, labels and attribution have to remain consistent from the campaign definition to the analytics event. Small inconsistencies turn into misleading results.",
+      },
+    ],
+    implementation: [
+      "React and TypeScript frontend work in a large production codebase.",
+      "Redux state management and testing tools used across the team.",
+      "Collaboration with backend engineers working in Go and Kotlin.",
+      "Careful, incremental changes behind existing experiment and release mechanisms.",
+    ],
+    challenges: [
+      {
+        title: "Changing a surface people already use",
+        body: "A notification center is not a greenfield screen. Every improvement had to account for existing behaviour, deep links and users who never see the new code path.",
+      },
+      {
+        title: "Making mobile content behave",
+        body: "Long notification text, sticky actions and iOS clipping are small details that decide whether an action is reachable at all.",
+      },
+    ],
+    results: [
+      "Contributed to the migration of the mobile Notification Center into a microfrontend.",
+      "Shipped improvements to frontend state resilience, campaign experimentation and attribution.",
+      "Improved mobile notification usability, including sticky actions and an iOS clipping fix.",
+    ],
+    lessons: [
+      "In a large codebase, the quality of a change is often decided by what it does not break.",
+      "Experiments are a product surface. If the labels and control groups are wrong, the conclusion is wrong.",
+      "Working next to backend engineers makes the frontend boundary much clearer.",
+    ],
+    status:
+      "January — October 2026. Details are limited to what can be shared publicly; no internal code, metrics or architecture are included.",
+    confidential: true,
+    next: "itmo-connect",
+    featured: true,
+  },
+];
+
+export function getProject(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function getNextProject(slug: string): Project | undefined {
+  const project = getProject(slug);
+  if (!project?.next) return undefined;
+  return getProject(project.next);
+}
+
+export const categories = [
+  "All",
+  "Product engineering",
+  "Full-stack",
+  "Mobile",
+  "Hackathon",
+  "Professional",
+] as const;

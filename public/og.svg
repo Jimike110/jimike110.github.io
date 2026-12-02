@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="cloth" x1="190" y1="70" x2="920" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A8213A"/>
+      <stop offset="1" stop-color="#6C1222"/>
+    </linearGradient>
+    <linearGradient id="foil" x1="408" y1="100" x2="976" y2="534" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0D3A6"/>
+      <stop offset="1" stop-color="#C29A6B"/>
+    </linearGradient>
+    <filter id="shadow" x="529" y="30" width="568" height="610" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <path fill="#EFECE6" d="M0 0h1200v630H0z"/>
+  <path fill="#16161A" fill-opacity=".12" filter="url(#shadow)" d="M590 76h408v482H590z"/>
+  <g transform="rotate(-3 786 315)">
+    <path fill="url(#cloth)" d="M584 72h420v486H584z"/>
+    <path stroke="#C29A6B" stroke-opacity=".56" d="M608.5 96.5h371v437h-371z"/>
+    <text x="638" y="134" fill="#F0D3A6" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">JIMIKE · VOL. 01</text>
+    <text x="948" y="134" fill="#F0D3A6" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">2026</text>
+    <text x="638" y="282" fill="#F0D3A6" font-family="Georgia,serif" font-size="72" font-weight="300" letter-spacing="-3">Michael</text>
+    <text x="638" y="355" fill="#F0D3A6" font-family="Georgia,serif" font-size="72" font-style="italic" font-weight="300" letter-spacing="-3">Oladoye</text>
+    <path stroke="#C29A6B" d="M638 383h68"/>
+    <text x="638" y="418" fill="#F0D3A6" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">SOFTWARE ENGINEER</text>
+    <text x="638" y="474" fill="#FBFAF7" font-family="Georgia,serif" font-size="20" font-style="italic">Building thoughtful products,</text>
+    <text x="638" y="504" fill="#FBFAF7" font-family="Georgia,serif" font-size="20" font-style="italic">one problem at a time.</text>
+    <circle cx="930" cy="481" r="29" stroke="#C29A6B"/>
+    <text x="912" y="489" fill="#F0D3A6" font-family="Georgia,serif" font-size="19">MO</text>
+  </g>
+  <text x="74" y="116" fill="#16161A" font-family="Georgia,serif" font-size="22">Michael Oladoye</text>
+  <text x="75" y="148" fill="#5C5B63" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">JIMIKE · SOFTWARE ENGINEER</text>
+  <path stroke="#9B1C31" stroke-width="2" d="M75 186h42"/>
+  <text x="75" y="540" fill="#5C5B63" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">IBADAN, NIGERIA → SAINT PETERSBURG</text>
+  <text x="75" y="574" fill="#9A99A0" font-family="Arial,sans-serif" font-size="11" letter-spacing="2">JIMIKE.VERCEL.APP</text>
+</svg>

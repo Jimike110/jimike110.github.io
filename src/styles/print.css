@@ -1,0 +1,48 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #16161a !important;
+  }
+
+  .site-head,
+  .site-foot,
+  .v-grain,
+  .v-prog,
+  .v-cursor,
+  .skip-link,
+  .resume-toolbar {
+    display: none !important;
+  }
+
+  .page-main,
+  .resume-page {
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    max-width: none;
+    width: auto;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .resume-section {
+    break-inside: avoid;
+  }
+
+  .resume-entry {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
