@@ -1,3 +1,4 @@
+import Portrait from '../components/portrait/Portrait'
 import { ArrowLink } from '../components/ui/ArrowLink'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHead } from '../components/ui/SectionHead'
@@ -6,6 +7,7 @@ import { person } from '../content/person'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 export function About() {
+  // todo: replace the 3+ years with dynamic calculation
   usePageMeta(
     'About — Michael Oladoye',
     'Michael Oladoye is a software engineer with 3+ years of professional experience, building full-stack products and production frontend systems while completing his degree at ITMO University.'
@@ -31,12 +33,7 @@ export function About() {
 
       <section className="section section--tight">
         <div className="shell about-intro">
-          <Reveal>
-            <div className="portrait">
-              <span className="portrait__caption">Plate 01 — Saint Petersburg</span>
-              <span className="portrait__monogram">MO</span>
-            </div>
-          </Reveal>
+          <Portrait />
           <Reveal delay={0.08}>
             <div className="about-intro__text">
               <p>

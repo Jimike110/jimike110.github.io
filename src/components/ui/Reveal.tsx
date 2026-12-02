@@ -9,7 +9,7 @@ interface RevealProps {
 export function Reveal({ children, delay = 0, className }: RevealProps) {
   return (
     <div
-      data-reveal
+      // data-reveal
       className={className}
       style={{ '--delay': `${delay}s` } as CSSProperties}
     >

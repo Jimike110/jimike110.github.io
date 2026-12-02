@@ -34,7 +34,7 @@ function CoverPage() {
         <div className="cover__frame">
           <div className="cover__top">
             <span>Jimike · Vol. 01</span>
-            <span>2026</span>
+            <span>{new Date().getFullYear()}</span>
           </div>
           <div>
             <h1 className="cover__title">
@@ -46,9 +46,7 @@ function CoverPage() {
             <p className="cover__statement">Building thoughtful products, one problem at a time.</p>
           </div>
           <div className="cover__bottom">
-            <div>
-              Ibadan, Nigeria
-              <br />→ Saint Petersburg, Russia
+            <div>Saint Petersburg
             </div>
             <div className="cover__seal" aria-hidden="true">
               MO

@@ -63,7 +63,7 @@ export function Footer() {
                 <span>React, TypeScript, Vite</span>
               </li>
               <li>
-                <span>Vol. 01 — 2026</span>
+                <span>Vol. 01 — {new Date().getFullYear()}</span>
               </li>
             </ul>
           </div>
@@ -79,17 +79,12 @@ export function Footer() {
               <li>
                 <Link to="/contact">Contact</Link>
               </li>
-              <li>
-                <a href={person.oldSite} target="_blank" rel="noreferrer noopener">
-                  Previous portfolio
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
         <div className="foot-base">
-          <span>© 2026 Michael Oladoye. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Michael Oladoye. All rights reserved.</span>
           <ThemeSwitch />
           <span>Made between Ibadan and Saint Petersburg.</span>
         </div>

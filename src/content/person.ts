@@ -3,7 +3,7 @@ export const person = {
   firstName: 'Michael',
   lastName: 'Oladoye',
   mark: 'Jimike',
-  portrait: '/images/me.jpg',
+  portrait: 'assets/images/me.jpg',
   role: 'Software Engineer',
   tagline: 'Building thoughtful products, one problem at a time.',
   location: 'Saint Petersburg, Russia',
@@ -19,7 +19,6 @@ export const person = {
   habr: 'https://habr.com/ru/users/Jimike/',
   linkedin: 'https://www.linkedin.com/in/jimike/',
   telegram: 'https://t.me/jimikeCodes',
-  oldSite: 'https://jimike110.github.io',
 }
 
 export const socials = [

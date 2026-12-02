@@ -20,7 +20,7 @@ export function Experience() {
         <div className="shell">
           <div className="page-hero__meta">
             <span>Chapter 03 — Experience</span>
-            <span>2023 — present</span>
+            <span>August 2023 — October 2026</span>
           </div>
           <h1 className="page-hero__title">
             A short <em>timeline.</em>

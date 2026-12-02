@@ -964,13 +964,10 @@
 
 .portrait {
   position: relative;
-  aspect-ratio: 4 / 5;
   background: var(--paper-alt);
   border: 1px solid var(--hairline);
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
-  padding: 24px;
 }
 
 .portrait::before {
@@ -987,14 +984,17 @@
 }
 
 .portrait__monogram {
-  position: relative;
+  position: absolute;
   font-family: var(--serif);
-  font-size: clamp(80px, 12vw, 180px);
+  font-size: clamp(40px, 12%, 180px);
   font-weight: 300;
   line-height: 0.8;
   letter-spacing: -0.06em;
   color: var(--ink);
   opacity: 0.9;
+  z-index: 10;
+  bottom: 0%;
+  left: 1%;
 }
 
 .portrait__caption {
@@ -1005,6 +1005,11 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.portrait__image {
+  object-fit: cover;
+  object-position: top;
 }
 
 /* ---------- Marquee ---------- */

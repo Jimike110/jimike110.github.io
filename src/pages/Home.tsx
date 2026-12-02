@@ -9,6 +9,7 @@ import { projects } from '../content/projects'
 import { services } from '../content/services'
 import { experience } from '../content/experience'
 import { usePageMeta } from '../hooks/usePageMeta'
+import Portrait from '../components/portrait/Portrait'
 
 const tools = [
   'React',
@@ -98,12 +99,7 @@ export function Home() {
           />
 
           <div className="about-intro">
-            <Reveal>
-              <div className="portrait">
-                <span className="portrait__caption">Plate 01 — Saint Petersburg</span>
-                <span className="portrait__monogram">MO</span>
-              </div>
-            </Reveal>
+            <Portrait />
             <Reveal delay={0.08}>
               <div className="about-intro__text">
                 <p>
@@ -117,9 +113,9 @@ export function Home() {
                   the decisions that are hard to reverse.
                 </p>
                 <p>
-                  I worked as a full-stack developer at Jimike Codes from 2024 to early 2026, then joined Avito
-                  as a Software Developer, contributing to production communication products and frontend
-                  architecture.
+                  I worked as a Full-stack Developer at Jimike Codes from March 2024 to January 2026, then
+                  joined Avito as a Software Developer, contributing to production communication products and
+                  frontend architecture.
                 </p>
                 <div style={{ marginTop: 26 }}>
                   <ArrowLink href="/about">Read the longer story</ArrowLink>

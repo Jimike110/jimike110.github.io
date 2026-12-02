@@ -3,6 +3,7 @@ import type { ExperienceEntry } from './types'
 export const experience: ExperienceEntry[] = [
   {
     period: 'January — October 2026',
+    resumePeriod: 'Jan–Oct 2026',
     role: 'Software Developer',
     org: 'Avito',
     location: 'Saint Petersburg',
@@ -19,6 +20,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     period: 'March 2024 — January 2026',
+    resumePeriod: 'Mar ’24–Jan ’26',
     role: 'Full-stack Developer',
     org: 'Jimike Codes',
     location: 'Remote',
@@ -33,6 +35,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     period: 'August 2023 — March 2024',
+    resumePeriod: 'Aug ’23–Mar ’24',
     role: 'Frontend Developer Intern',
     org: 'SkailleUp',
     location: 'Remote · New York',

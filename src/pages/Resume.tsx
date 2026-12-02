@@ -49,7 +49,7 @@ export function Resume() {
         <div className="resume-sheet">
           <header>
             <h1>{person.name}</h1>
-            <p className="resume-role">Software Engineer · React / TypeScript / Backend / Web Architecture</p>
+            <p className="resume-role">Software Engineer · 3+ years · React / TypeScript / Backend / Web Architecture</p>
             <div className="resume-contact">
               <span>{person.location} · Europe (UTC+3)</span>
               <a href={`mailto:${person.email}`}>{person.email}</a>
@@ -80,7 +80,9 @@ export function Resume() {
             <h2>Work experience</h2>
             {experience.map((entry) => (
               <div className="resume-entry" key={`${entry.role}-${entry.org}`}>
-                <div className="resume-entry__date">{entry.period}</div>
+                <div className="resume-entry__date" aria-label={entry.period} title={entry.period}>
+                  {entry.resumePeriod ?? entry.period}
+                </div>
                 <div>
                   <h3>{entry.role}</h3>
                   <div className="resume-entry__org">

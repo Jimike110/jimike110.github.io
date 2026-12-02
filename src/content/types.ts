@@ -64,6 +64,7 @@ export interface Project {
 
 export interface ExperienceEntry {
   period: string
+  resumePeriod?: string
   role: string
   org: string
   location?: string
