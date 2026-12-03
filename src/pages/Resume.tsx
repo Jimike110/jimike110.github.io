@@ -29,6 +29,10 @@ const skills = [
     items:
       "Git, CI/CD, Docker, *nix, Figma, Jira, Confluence, technical documentation",
   },
+  {
+    title: "AI Agents/LLM",
+    items: "Claude Code, Codex, GitHub Copilot, Cursor, Opencode, LLM APIs"
+  }
 ];
 
 const languages = [

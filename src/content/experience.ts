@@ -8,7 +8,7 @@ export const experience: ExperienceEntry[] = [
     org: "CodeX",
     location: "Remote",
     summary:
-      "Building high-quality, full-valued, open-source products on a global scale.",
+      "Building high-quality, full-valued, open-source products on a global scale",
     bullets: [
       // "Helped extract the mobile Notification Center from a monolithic application into a standalone microfrontend while preserving the existing user flow.",
     ],
@@ -21,13 +21,13 @@ export const experience: ExperienceEntry[] = [
     org: "Avito",
     location: "Remote",
     summary:
-      "Production frontend engineering in CRM Growth and Communications, working across notification, campaign and email experiences in a large product codebase.",
+      "Production frontend engineering in CRM Growth and Communications, working across notification, campaign and email experiences in a large product codebase",
     bullets: [
-      "Helped extract the mobile Notification Center from a monolithic application into a standalone microfrontend while preserving the existing user flow.",
-      "Strengthened notification state handling across server rendering, loading, caching, retries, deduplicated requests and optimistic updates.",
-      "Built reusable components and tests for campaign forms and experimentation flows; contributed to backend-driven email verification and profile messaging.",
-      "Implemented campaign attribution through the web search journey and worked with backend event contracts.",
-      "Reviewed post-release user and performance signals with the team and helped investigate regressions.",
+      "Helped extract the mobile Notification Center from a monolithic application into a standalone microfrontend while preserving the existing user flow",
+      "Strengthened notification state handling across server rendering, loading, caching, retries, deduplicated requests and optimistic updates",
+      "Built reusable components and tests for campaign forms and experimentation flows; contributed to backend-driven email verification and profile messaging",
+      "Implemented campaign attribution through the web search journey and worked with backend event contracts",
+      "Reviewed post-release user and performance signals with the team and helped investigate regressions",
     ],
     tags: ["React", "TypeScript", "Redux", "Go", "Kotlin", "Microfrontends"],
   },
@@ -38,11 +38,11 @@ export const experience: ExperienceEntry[] = [
     org: "Jimike Codes",
     location: "Remote",
     summary:
-      "End-to-end web application development, from frontend architecture and backend integration to performance, accessibility and production releases.",
+      "End-to-end web application development, from frontend architecture and backend integration to performance, accessibility and production releases",
     bullets: [
-      "Developed and launched the Zuccini Studios e-commerce platform with Next.js, TypeScript, Node.js and PostgreSQL. Project reporting recorded a 40% increase in online sales and a 15% increase in conversion.",
-      "Modernized cdaem.ru with server-rendered and client-side application flows plus GitHub Actions CI/CD; restored payment and real-time chat features for a platform with 1,500+ users and 7,300+ listings.",
-      "Improved loading through lazy loading, code splitting, caching and image optimization; project measurements recorded a 45% reduction in TTFB and LCP.",
+      "Developed and launched the Zuccini Studios e-commerce platform with Next.js, TypeScript, Node.js and PostgreSQL. Project reporting recorded a 40% increase in online sales and a 15% increase in conversion",
+      "Modernized cdaem.ru with server-rendered and client-side application flows plus GitHub Actions CI/CD; restored payment and real-time chat features for a platform with 1,500+ users and 7,300+ listings",
+      "Improved loading through lazy loading, code splitting, caching and image optimization; project measurements recorded a 45% reduction in TTFB and LCP",
     ],
     tags: ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "CI/CD"],
   },
@@ -53,11 +53,11 @@ export const experience: ExperienceEntry[] = [
     org: "SkailleUp",
     location: "Remote · New York",
     summary:
-      "Contributed to a legacy frontend migration to React and TypeScript, building reusable interface components and taking part in code review.",
+      "Contributed to a legacy frontend migration to React and TypeScript, building reusable interface components and taking part in code review",
     bullets: [
-      "Developed 15+ UI components and reduced code duplication by 30%.",
-      "Contributed to a 20% increase in the release rate for new features, according to project reporting.",
-      "Participated in code reviews and the gradual migration of legacy code.",
+      "Developed 15+ UI components and reduced code duplication by 30%",
+      "Contributed to a 20% increase in the release rate for new features, according to project reporting",
+      "Participated in code reviews and the gradual migration of legacy code",
     ],
     tags: ["React", "TypeScript", "JavaScript", "Component design"],
   },

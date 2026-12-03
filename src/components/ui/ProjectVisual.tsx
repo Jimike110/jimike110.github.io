@@ -33,13 +33,13 @@ function Motif({ slug }: { slug: string }) {
     )
   }
 
-  if (slug === 'beyond') {
+  if (slug === 'bankify') {
     return (
       <svg viewBox="0 0 200 200" fill="none" aria-hidden="true">
-        <circle cx="76" cy="100" r="54" stroke="currentColor" strokeWidth="1" opacity="0.28" />
-        <circle cx="100" cy="100" r="54" stroke="currentColor" strokeWidth="1" opacity="0.48" />
-        <circle cx="124" cy="100" r="54" stroke="currentColor" strokeWidth="1" opacity="0.7" />
-        <circle cx="124" cy="100" r="6" fill="currentColor" opacity="0.9" />
+        <circle cx="100" cy="100" r="56" stroke="currentColor" strokeWidth="10" opacity="0.2" strokeDasharray="70 26" transform="rotate(-90 100 100)" />
+        <circle cx="100" cy="100" r="56" stroke="currentColor" strokeWidth="10" opacity="0.55" strokeDasharray="46 50" strokeDashoffset="-74" transform="rotate(-90 100 100)" />
+        <circle cx="100" cy="100" r="56" stroke="currentColor" strokeWidth="10" opacity="0.85" strokeDasharray="30 66" strokeDashoffset="-124" transform="rotate(-90 100 100)" />
+        <path d="M76 100l16 16 32-34" stroke="currentColor" strokeWidth="2" opacity="0.7" />
       </svg>
     )
   }
@@ -68,7 +68,7 @@ function Motif({ slug }: { slug: string }) {
 export function ProjectVisual({ project, variant = 'card', index = 0 }: ProjectVisualProps) {
   const fit = project.coverFit ?? (project.cover ? 'wide' : 'plate')
   const tone =
-    { 'smart-parking': 'ink', beyond: 'blue', kamchatka: 'forest', avito: 'wine' }[project.slug] ?? 'wine'
+    { 'smart-parking': 'ink', bankify: 'blue', kamchatka: 'forest', avito: 'wine' }[project.slug] ?? 'wine'
   const className = `pv pv--${variant} pv--${fit} pv--tone-${tone}`
 
   if (project.coverSet?.length) {

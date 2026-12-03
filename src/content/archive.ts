@@ -11,15 +11,6 @@ export const archive: ArchiveProject[] = [
     href: 'https://nevaria.vercel.app/',
   },
   {
-    slug: 'bankify',
-    title: 'BANKIFY',
-    category: 'Product experience',
-    year: '2025',
-    summary: 'Making complex finance feel effortless.',
-    image: '/assets/archive/bankify.jpg',
-    href: 'https://bankify.vercel.app/',
-  },
-  {
     slug: 'marketplace',
     title: 'MARKETPLACE',
     category: 'Engineering study',

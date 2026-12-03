@@ -52,6 +52,6 @@ The project is configured for Vercel static deployment. `vercel.json` rewrites c
 
 ## Content accuracy and confidentiality
 
-Project copy is based on the source projects and the supplied portfolio handoff. ITMO.Connect uses five-second polling, not WebSockets. Shawarma is described as a demonstration deployment, and Beyond as a prototype. Avito's case study intentionally excludes internal code, URLs, screenshots, architecture details and sensitive metrics.
+Project copy is based on the source projects and the supplied portfolio handoff. ITMO.Connect uses five-second polling, not WebSockets. Shawarma is described as a demonstration deployment, and Bankify as a working product. Avito's case study intentionally excludes internal code, URLs, screenshots, architecture details and sensitive metrics.
 
 See [ASSETS.md](./ASSETS.md) for image provenance and a checklist of assets that can be added later.

@@ -5,7 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 export function Archive() {
   usePageMeta(
     'Archive — Michael Oladoye',
-    'Earlier experiments and visual studies: NEVARIA, BANKIFY and MARKETPLACE.',
+    'Earlier experiments and visual studies: NEVARIA and MARKETPLACE.',
   )
 
   return (
