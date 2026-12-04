@@ -1,4 +1,4 @@
-import type { Achievement, LeadershipEntry } from './types'
+import type { Achievement, LeadershipEntry } from "./types";
 
 /**
  * Recognition and leadership.
@@ -10,71 +10,50 @@ import type { Achievement, LeadershipEntry } from './types'
  */
 export const achievements: Achievement[] = [
   {
-    title: 'StudRussia regional winner',
-    detail: 'Regional stage of the StudRussia student competition.',
+    title: "StudRussia national winner",
+    detail: "All-Russian winner in the StudRussia competition among students.",
+    verified: true,
+  },
+  {
+    title: "MISIS national final — first place, Global Compassion",
+    detail:
+      "National final at MISIS University, first place in the Global Compassion track.",
     verified: false,
   },
   {
-    title: 'MISIS national final — first place, Global Compassion',
-    detail: 'National final at MISIS University, first place in the Global Compassion track.',
-    verified: false,
+    title: "Two-time best student laureate, ITMO University",
+    detail: "Faculty stage of ITMO’s “Shining of ITMO” award.",
+    verified: true,
   },
   {
-    title: 'ITMO “Сияние ИТМО” faculty-stage winner',
-    detail: 'Faculty stage of ITMO’s “Shining of ITMO” award.',
-    verified: false,
+    title: "Yandex University Battle semifinalist",
+    detail: "Semifinalist in the Yandex University Battle.",
+    verified: true,
   },
   {
-    title: 'Yandex University Battle semifinalist',
-    detail: 'Semifinalist in the Yandex University Battle.',
-    verified: false,
+    title: "3rd position Sber X ITMO X Prosto hackathon",
+    detail: "48 hours of non-stop coding to come up with an MVP.",
+    verified: true,
   },
   {
-    title: '“Добро без границ” laureate',
-    detail: 'Laureate of the “Good Without Borders” programme.',
+    title: "CHIZ “Диалог культур” award",
+    detail: "Award at the “Dialogue of Cultures” project.",
     verified: false,
   },
-  {
-    title: 'CHIZ “Диалог культур” award',
-    detail: 'Award at the “Dialogue of Cultures” project.',
-    verified: false,
-  },
-]
+];
 
 export const leadership: LeadershipEntry[] = [
   {
-    role: 'President',
-    org: 'Association of Nigerian Students and Scholars in Russia, Saint Petersburg',
-    period: 'Present',
+    role: "President",
+    org: "Association of Nigerian Students and Scholars in Russia, Saint Petersburg",
+    period: "Present",
   },
   {
-    role: 'Student integration and community activities',
-    org: 'ITMO University',
+    role: "Student integration and community activities",
+    org: "ITMO University",
   },
   {
-    role: 'Volunteer',
-    org: 'Tavrida.ART',
+    role: "Regular Volunteer",
+    org: "2023 - Present",
   },
-  {
-    role: 'Volunteer',
-    org: 'St. Petersburg International Gas Forum',
-  },
-]
-
-export const values = [
-  {
-    n: '01',
-    title: 'Faith and family',
-    body: 'The parts of life that keep everything else in proportion. They shape how I treat people and what I consider worth building.',
-  },
-  {
-    n: '02',
-    title: 'Service',
-    body: 'I have spent time in student communities and volunteering. Technology is another way to be useful, not a separate world.',
-  },
-  {
-    n: '03',
-    title: 'Growth',
-    body: 'I would rather be honest about what I do not know yet and learn it properly than pretend to be finished.',
-  },
-]
+];

@@ -190,10 +190,6 @@
 
 /* ---------- Work list ---------- */
 
-.work-list {
-  border-top: 1px solid var(--hairline);
-}
-
 .work-row {
   position: relative;
   display: grid;
@@ -809,7 +805,7 @@
   line-height: 1.65;
 }
 
-.timeline__body ul {
+.timeline__body ul:not(.tag-list) {
   display: flex;
   flex-direction: column;
   gap: 7px;
@@ -820,7 +816,7 @@
   padding-left: 16px;
 }
 
-.timeline__body li::before {
+.timeline__body li:not(li.tag)::before {
   content: '';
   position: absolute;
   left: 0;

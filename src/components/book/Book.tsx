@@ -6,6 +6,7 @@ import { projects } from "../../content/projects";
 import { ProjectVisual } from "../ui/ProjectVisual";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { scrollToY } from "../../lib/scroll";
+import { experienceDuration } from "../../content/experience";
 
 const PAGE_COUNT = 2 + projects.length + 4;
 const LEAVES = PAGE_COUNT / 2;
@@ -175,7 +176,7 @@ function AboutPage() {
             <div className="bk-stat__l">Projects</div>
           </div>
           <div>
-            <div className="bk-stat__v">3+</div>
+            <div className="bk-stat__v">{experienceDuration}+</div>
             <div className="bk-stat__l">Years building</div>
           </div>
         </div>

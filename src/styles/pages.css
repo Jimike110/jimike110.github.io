@@ -1087,10 +1087,6 @@
     grid-template-columns: 1fr;
   }
 
-  .service-row {
-    grid-template-columns: 40px minmax(0, 1fr);
-  }
-
   .service-row__desc {
     grid-column: 2;
   }
@@ -1117,6 +1113,10 @@
 
   .case-gallery {
     grid-template-columns: 1fr;
+  }
+
+  .service-row {
+    grid-template-columns: none;
   }
 
   .note-row {

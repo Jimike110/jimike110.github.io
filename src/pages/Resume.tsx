@@ -1,5 +1,5 @@
 import { achievements, leadership } from "../content/achievements";
-import { experience } from "../content/experience";
+import { experience, experienceDuration } from "../content/experience";
 import { person } from "../content/person";
 import { projects } from "../content/projects";
 import { usePageMeta } from "../hooks/usePageMeta";
@@ -31,8 +31,8 @@ const skills = [
   },
   {
     title: "AI Agents/LLM",
-    items: "Claude Code, Codex, GitHub Copilot, Cursor, Opencode, LLM APIs"
-  }
+    items: "Claude Code, Codex, GitHub Copilot, Cursor, Opencode, LLM APIs",
+  },
 ];
 
 const languages = [
@@ -62,7 +62,7 @@ const recommendations = [
 export function Resume() {
   usePageMeta(
     "Résumé — Michael Oladoye",
-    "Software Engineer with 3+ years of professional experience across production frontend and full-stack development."
+    `Software Engineer with ${experienceDuration}+ years of professional experience across production frontend and full-stack development.`
   );
 
   return (
@@ -82,8 +82,8 @@ export function Resume() {
           <header>
             <h1>{person.name}</h1>
             <p className="resume-role">
-              Software Engineer · 3+ years · React / TypeScript / Backend / Web
-              Architecture
+              Software Engineer · {experienceDuration}+ years · React /
+              TypeScript / Backend / Web Architecture
             </p>
             <div className="resume-contact">
               <span>Europe (UTC+3)</span>
@@ -178,7 +178,7 @@ export function Resume() {
             <div className="resume-entry">
               <div className="resume-entry__date">2024 — 2028</div>
               <div>
-                <h3>BSc, Informatics and Computer Engineering</h3>
+                <h3>BSc, Computer Science & Engineering</h3>
                 <div className="resume-entry__org">
                   ITMO University, Saint Petersburg
                 </div>

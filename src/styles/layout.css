@@ -96,7 +96,7 @@
 .brand__name {
   font-family: var(--serif);
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 
@@ -307,8 +307,9 @@
 
 .foot-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  grid-template-columns: 1fr 1fr;
   gap: clamp(36px, 6vw, 90px);
+  justify-content: space-between;
   align-items: end;
   padding-bottom: clamp(52px, 7vw, 88px);
   border-bottom: 1px solid var(--hairline);
@@ -326,6 +327,7 @@
 
 .foot-cta {
   padding-bottom: 8px;
+  justify-self: flex-end;
 }
 
 .foot-mail {
@@ -442,11 +444,6 @@
 }
 
 @media (max-width: 860px) {
-  .foot-top {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
   .foot-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 34px 24px;
@@ -458,6 +455,10 @@
 }
 
 @media (max-width: 520px) {
+  .foot-top {
+    grid-template-columns: 1fr;
+  }
+
   .foot-grid {
     grid-template-columns: 1fr;
   }

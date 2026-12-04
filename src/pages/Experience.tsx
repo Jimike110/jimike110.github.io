@@ -23,7 +23,7 @@ export function Experience() {
             <span>August 2023 — October 2026</span>
           </div>
           <h1 className="page-hero__title">
-            A short <em>timeline.</em>
+            The <em>timeline.</em>
           </h1>
           <p className="page-hero__lede">
             More than three years of software development, from full-stack products for businesses to
@@ -85,8 +85,7 @@ export function Experience() {
             }
             aside={
               <p>
-                Competition results and awards from university and student programmes. Details are being
-                confirmed against certificates before they are treated as final.
+                Just a few of what I have achieved.
               </p>
             }
           />

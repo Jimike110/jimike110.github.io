@@ -1,5 +1,7 @@
 import type { ExperienceEntry } from "./types";
 
+export const experienceDuration = new Date().getUTCFullYear() - new Date("2023-08-14").getUTCFullYear();
+
 export const experience: ExperienceEntry[] = [
   {
     period: "November 2026 — Present",
