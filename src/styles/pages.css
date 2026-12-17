@@ -769,6 +769,39 @@
   color: var(--muted);
 }
 
+.resume-toolbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Language switch — reuses the filter pills, links instead of buttons. */
+.lang-switch .filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Cyrillic needs slightly looser metrics than the Latin display setting. */
+:lang(ru) .resume-sheet h1 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Russian periods are longer than the English abbreviations — widen the date
+   rail so `март 2024 — янв 2026` stays on one line. */
+:lang(ru) .resume-entry {
+  grid-template-columns: 132px minmax(0, 1fr);
+}
+
+:lang(ru) .resume-sheet p,
+:lang(ru) .resume-sheet li {
+  hyphens: auto;
+}
+
 .resume-sheet {
   width: 100%;
   max-width: 900px;

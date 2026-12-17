@@ -5,6 +5,7 @@ import { TagList } from '../components/ui/TagList'
 import { achievements, leadership } from '../content/achievements'
 import { experience } from '../content/experience'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { resumeHref } from '../i18n/locale'
 
 export function Experience() {
   usePageMeta(
@@ -136,7 +137,7 @@ export function Experience() {
                 really about trust.
               </p>
               <div style={{ marginTop: 22 }}>
-                <ArrowLink href="/resume">Open the résumé</ArrowLink>
+                <ArrowLink href={resumeHref()}>Open the résumé</ArrowLink>
               </div>
             </div>
             <div className="leadership__list">

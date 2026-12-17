@@ -22,7 +22,7 @@
   --foil-highlight: #fff2d9;
 
   /* Type */
-  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --serif: 'Newsreader', 'Lora', Georgia, 'Times New Roman', serif;
   --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --t-label: 10.5px;

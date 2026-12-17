@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# helper files
+allCode.txt
+get_codes.sh

@@ -64,6 +64,7 @@ export default function App() {
           <Route path="/notes" element={<Notes />} />
           <Route path="/notes/:slug" element={<Note />} />
           <Route path="/resume" element={<Resume />} />
+          <Route path="/ru/resume" element={<Resume locale="ru" />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="*" element={<NotFound />} />

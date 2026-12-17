@@ -1,0 +1,3 @@
+{
+  "$comment": "Human overrides for the Russian résumé. Keyed by the string id shown in cv/ru-review.md. `ru` is required; `en` (the English source the override was written against) is optional but recommended — when it no longer matches, the review report flags the override as stale. Overrides always win over machine translation. Apply with `npm run cv:translate` (no API key needed when nothing else is missing)."
+}

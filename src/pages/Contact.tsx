@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { ArrowLink } from '../components/ui/ArrowLink'
 import { person, socials } from '../content/person'
+import { resumeHref } from '../i18n/locale'
 import { usePageMeta } from '../hooks/usePageMeta'
 
 interface FormState {
@@ -219,7 +220,7 @@ export function Contact() {
 
             <div className="contact-block">
               <h3>Prefer the short version?</h3>
-              <ArrowLink href="/resume">Open the résumé</ArrowLink>
+              <ArrowLink href={resumeHref()}>Open the résumé</ArrowLink>
             </div>
           </aside>
         </div>

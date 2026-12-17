@@ -6,6 +6,7 @@ import { Reveal } from '../components/ui/Reveal'
 import { categories, projects } from '../content/projects'
 import type { ProjectCategory } from '../content/types'
 import { usePageMeta } from '../hooks/usePageMeta'
+import { resumeHref } from '../i18n/locale'
 
 type Filter = (typeof categories)[number]
 type View = 'grid' | 'list'
@@ -147,7 +148,7 @@ export function Work() {
 
           <div style={{ marginTop: 48, display: 'flex', flexWrap: 'wrap', gap: 24, alignItems: 'center' }}>
             <ArrowLink href="/archive">Earlier experiments</ArrowLink>
-            <ArrowLink href="/resume">See the résumé</ArrowLink>
+            <ArrowLink href={resumeHref()}>See the résumé</ArrowLink>
           </div>
         </div>
       </section>

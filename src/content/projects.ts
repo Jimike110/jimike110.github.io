@@ -151,7 +151,7 @@ export const projects: Project[] = [
       },
     ],
     summary:
-      "A pickup-ordering system for a real shawarma business: no customer accounts, no payment gateway, and no orders lost between a phone call and the kitchen.",
+      "A pickup-ordering application for one business with one or more stores. Customers order, follow a private tracking link, collect their food and pay at the counter. Staff use the kitchen queue; owners manage stores, staff access and reports.",
     overview:
       "Customers browse the menu, build an order, choose a pickup time and pay at the counter. They follow the order through a private tracking link instead of creating an account. Staff work from a kitchen queue; owners manage stores, staff access, menus and reports.",
     problem:
@@ -221,6 +221,7 @@ export const projects: Project[] = [
       "Demonstration deployment. Production launch gates are documented in the repository.",
     next: "smart-parking",
     featured: true,
+    resumeDisplay: true,
   },
   {
     slug: "smart-parking",
@@ -390,6 +391,7 @@ export const projects: Project[] = [
     ],
     next: "kamchatka",
     featured: true,
+    resumeDisplay: true,
   },
   {
     slug: "kamchatka",

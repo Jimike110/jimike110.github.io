@@ -60,11 +60,19 @@ export interface Project {
   confidential?: boolean
   status?: string
   featured?: boolean
+  resumeDisplay?: boolean
 }
 
 export interface ExperienceEntry {
+  /** Stable id used by the résumé translation pipeline. */
+  id: string
   period: string
   resumePeriod?: string
+  /** ISO month (`YYYY-MM`) of the start; used for locale-aware date formatting. */
+  start?: string
+  /** ISO month (`YYYY-MM`) of the end; omit together with `current` for ongoing roles. */
+  end?: string
+  current?: boolean
   role: string
   org: string
   location?: string

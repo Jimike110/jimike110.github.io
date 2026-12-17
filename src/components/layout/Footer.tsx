@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { chapters } from '../../content/chapters'
 import { person, socials } from '../../content/person'
+import { resumeHref } from '../../i18n/locale'
 import { ThemeSwitch } from '../ui/ThemeSwitch'
 
 export function Footer() {
@@ -33,7 +34,9 @@ export function Footer() {
               </li>
               {chapters.map((chapter) => (
                 <li key={chapter.href}>
-                  <Link to={chapter.href}>{chapter.label}</Link>
+                  <Link to={chapter.href === '/resume' ? resumeHref() : chapter.href}>
+                    {chapter.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -74,7 +77,7 @@ export function Footer() {
                 <Link to="/work">Selected work</Link>
               </li>
               <li>
-                <Link to="/resume">Résumé</Link>
+                <Link to={resumeHref()}>Résumé</Link>
               </li>
               <li>
                 <Link to="/contact">Contact</Link>

@@ -1,0 +1,470 @@
+{
+  "ach.0.title": {
+    "en": "StudRussia national winner",
+    "ru": "Победитель национального конкурса «StudRussia»",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "ach.1.title": {
+    "en": "MISIS national final — first place, Global Compassion",
+    "ru": "Национальный финал конкурса MISIS — первое место, «Global Compassion»",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "ach.2.title": {
+    "en": "Two-time best student laureate, ITMO University",
+    "ru": "Двукратный лауреат премии «Лучший студент» Университета ИТМО",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "ach.3.title": {
+    "en": "Yandex University Battle semifinalist",
+    "ru": "Полуфиналист конкурса «Yandex University Battle»",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "edu.degree": {
+    "en": "BSc, Computer Science & Engineering",
+    "ru": "Бакалавриат, информатика и вычислительная техника",
+    "reviewed": false,
+    "by": "map"
+  },
+  "edu.org": {
+    "en": "ITMO University, Saint Petersburg",
+    "ru": "Университет ИТМО, Санкт-Петербург",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.avito.b0": {
+    "en": "Helped extract the mobile Notification Center from a monolithic application into a standalone microfrontend while preserving the existing user flow",
+    "ru": "Помог выделить мобильный Центр уведомлений из монолитного приложения в отдельный микрофронтенд, сохранив при этом существующий пользовательский поток",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.avito.b1": {
+    "en": "Strengthened notification state handling across server rendering, loading, caching, retries, deduplicated requests and optimistic updates",
+    "ru": "Улучшена обработка состояния уведомлений при серверном рендеринге, загрузке, кэшировании, повторных попытках, удалении дубликатов запросов и оптимистических обновлениях",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.avito.b2": {
+    "en": "Built reusable components and tests for campaign forms and experimentation flows; contributed to backend-driven email verification and profile messaging",
+    "ru": "Разработал многократно используемые компоненты и тесты для форм рекламных кампаний и потоков экспериментов; участвовал в реализации системы проверки адресов электронной почты и отправки сообщений в профиль на основе бэкэнда",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.avito.b3": {
+    "en": "Implemented campaign attribution through the web search journey and worked with backend event contracts",
+    "ru": "Реализовал систему атрибуции кампаний на всех этапах поискового пути в Интернете и работал с контрактами на обработку событий на стороне сервера",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.avito.b4": {
+    "en": "Reviewed post-release user and performance signals with the team and helped investigate regressions",
+    "ru": "Вместе с командой проанализировал данные о пользователях и производительности после выпуска и помог в расследовании случаев регрессии",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.avito.location": {
+    "en": "Remote",
+    "ru": "Удалённо",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.avito.org": {
+    "en": "Avito",
+    "ru": "Avito",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "exp.avito.role": {
+    "en": "Software Engineer",
+    "ru": "Разработчик ПО",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.avito.summary": {
+    "en": "Production frontend engineering in CRM Growth and Communications, working across notification, campaign and email experiences in a large product codebase",
+    "ru": "Инженер по разработке пользовательского интерфейса в отделе «Развитие CRM и коммуникации», занимающийся улучшением пользовательского опыта при работе с уведомлениями, рекламными кампаниями и электронной почтой в рамках обширной кодовой базы продукта",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.codex.location": {
+    "en": "Remote",
+    "ru": "Удалённо",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.codex.org": {
+    "en": "CodeX",
+    "ru": "CodeX",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "exp.codex.role": {
+    "en": "Full-stack Software Engineer",
+    "ru": "Full-stack разработчик ПО",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.codex.summary": {
+    "en": "Building high-quality, full-valued, open-source products on a global scale",
+    "ru": "Создание высококачественных, полноценных продуктов с открытым исходным кодом в глобальном масштабе",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.jimike.b0": {
+    "en": "Modernized cdaem.ru with server-rendered and client-side application flows plus GitHub Actions CI/CD; restored payment and real-time chat features for a platform with 1,500+ users and 7,300+ listings",
+    "ru": "Модернизировали сайт cdaem.ru, внедрив серверную и клиентскую обработку данных, а также CI/CD с помощью GitHub Actions; восстановили функции оплаты и чата в режиме реального времени для платформы с более чем 1 500 пользователями и более чем 7 300 объявлениями",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.jimike.location": {
+    "en": "Remote",
+    "ru": "Удалённо",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.jimike.org": {
+    "en": "Jimike Codes",
+    "ru": "Jimike Codes",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "exp.jimike.role": {
+    "en": "Full-stack Developer",
+    "ru": "Full-stack разработчик",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.jimike.summary": {
+    "en": "End-to-end web application development, from frontend architecture and backend integration to performance, accessibility and production releases",
+    "ru": "Комплексная разработка веб-приложений — от архитектуры интерфейса и интеграции бэкэнда до обеспечения производительности, доступности и запуска в производственную среду",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.skailleup.location": {
+    "en": "Remote · New York",
+    "ru": "Удалённо · Нью-Йорк",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.skailleup.org": {
+    "en": "SkailleUp",
+    "ru": "SkailleUp",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "exp.skailleup.role": {
+    "en": "Frontend Developer Intern",
+    "ru": "Frontend-разработчик (стажёр)",
+    "reviewed": false,
+    "by": "map"
+  },
+  "exp.skailleup.summary": {
+    "en": "Contributed to a legacy frontend migration to React and TypeScript, building reusable interface components and taking part in code review",
+    "ru": "Участвовал в миграции устаревшего интерфейса на React и TypeScript, создавая многократно используемые компоненты интерфейса и принимая участие в ревью кода",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "label.chapter": {
+    "en": "Chapter 06 — Résumé",
+    "ru": "Глава 06 — Резюме",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.download": {
+    "en": "Download PDF",
+    "ru": "Скачать PDF",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.language": {
+    "en": "Language",
+    "ru": "Язык",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.leadership": {
+    "en": "Leadership",
+    "ru": "Лидерство",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.note": {
+    "en": "Download the PDF in either language, or print from your browser’s dialog.",
+    "ru": "Скачайте файл PDF на любом из языков или распечатайте его через диалоговое окно браузера.",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "label.pdfMissing": {
+    "en": "PDF not generated yet",
+    "ru": "PDF-файл ещё не сгенерирован",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "label.print": {
+    "en": "Print / Save as PDF",
+    "ru": "Печать / Сохранить в PDF",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.recognition": {
+    "en": "Recognition",
+    "ru": "Достижения",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.role": {
+    "en": "Software Engineer",
+    "ru": "Разработчик ПО",
+    "reviewed": false,
+    "by": "map"
+  },
+  "label.stack": {
+    "en": "React / TypeScript / Backend / Web Architecture",
+    "ru": "React / TypeScript / Бэкенд / Веб-архитектура",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "label.tz": {
+    "en": "Europe (UTC+3)",
+    "ru": "Европа (UTC+3)",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lang.english.name": {
+    "en": "English",
+    "ru": "Английский",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lang.english.proficiency": {
+    "en": "Native Speaker",
+    "ru": "Родной",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lang.russian.name": {
+    "en": "Russian",
+    "ru": "Русский",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lang.russian.proficiency": {
+    "en": "B2",
+    "ru": "B2",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lead.0.org": {
+    "en": "Association of Nigerian Students and Scholars in Russia, Saint Petersburg",
+    "ru": "Ассоциация нигерийских студентов и ученых в России, Санкт-Петербург",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "lead.0.role": {
+    "en": "President",
+    "ru": "Президент",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lead.1.org": {
+    "en": "ITMO University",
+    "ru": "Университет ИТМО",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lead.1.role": {
+    "en": "Student integration and community activities",
+    "ru": "Студенческая интеграция и общественная деятельность",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lead.2.org": {
+    "en": "2023 - Present",
+    "ru": "2023 — н.в.",
+    "reviewed": false,
+    "by": "map"
+  },
+  "lead.2.role": {
+    "en": "Regular Volunteer",
+    "ru": "Регулярный волонтёр",
+    "reviewed": false,
+    "by": "map"
+  },
+  "proj.bankify.link": {
+    "en": "Source code",
+    "ru": "Исходный код",
+    "reviewed": false,
+    "by": "map"
+  },
+  "proj.bankify.summary": {
+    "en": "A banking platform that pulls every connected account into one place: combined balances, charts, category-filtered transaction history and transfers between banks.",
+    "ru": "Банковская платформа, которая объединяет все подключенные счета в одном месте: сводные остатки, графики, история транзакций с фильтрацией по категориям и межбанковские переводы.",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "proj.bankify.title": {
+    "en": "Bankify",
+    "ru": "Bankify",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "proj.shawarma.link": {
+    "en": "Live demonstration",
+    "ru": "Демонстрация",
+    "reviewed": false,
+    "by": "map"
+  },
+  "proj.shawarma.summary": {
+    "en": "A pickup-ordering application for one business with one or more stores. Customers order, follow a private tracking link, collect their food and pay at the counter. Staff use the kitchen queue; owners manage stores, staff access and reports.",
+    "ru": "Приложение для заказа с самовывозом, предназначенное для компании с одним или несколькими заведениями. Клиенты оформляют заказ, переходят по личной ссылке для отслеживания заказа, забирают еду и оплачивают её на кассе. Персонал использует очередь на кухне; владельцы управляют заведениями, доступом персонала и отчётами.",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "proj.shawarma.title": {
+    "en": "Shawarma Ordering",
+    "ru": "Shawarma Ordering",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "rec.andrew.about": {
+    "en": "Team Lead, Avito",
+    "ru": "Тимлид, Avito",
+    "reviewed": false,
+    "by": "map"
+  },
+  "rec.andrew.name": {
+    "en": "Andrew Churkin",
+    "ru": "Андрей Чуркин",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "rec.ekaterina.about": {
+    "en": "Software Engineer, Avito",
+    "ru": "Разработчик ПО, Avito",
+    "reviewed": false,
+    "by": "map"
+  },
+  "rec.ekaterina.name": {
+    "en": "Ekaterina Fedina",
+    "ru": "Екатерина Федина",
+    "reviewed": true,
+    "by": "kept"
+  },
+  "section.education": {
+    "en": "Education",
+    "ru": "Образование",
+    "reviewed": false,
+    "by": "map"
+  },
+  "section.languages": {
+    "en": "Spoken Languages",
+    "ru": "Языки",
+    "reviewed": false,
+    "by": "map"
+  },
+  "section.projects": {
+    "en": "Selected projects",
+    "ru": "Избранные проекты",
+    "reviewed": false,
+    "by": "map"
+  },
+  "section.recognitionLeadership": {
+    "en": "Recognition and leadership",
+    "ru": "Достижения и лидерство",
+    "reviewed": false,
+    "by": "map"
+  },
+  "section.recommendations": {
+    "en": "Recommendations",
+    "ru": "Рекомендации",
+    "reviewed": false,
+    "by": "map"
+  },
+  "section.skills": {
+    "en": "Technical skills",
+    "ru": "Технические навыки",
+    "reviewed": false,
+    "by": "map"
+  },
+  "section.work": {
+    "en": "Work experience",
+    "ru": "Опыт работы",
+    "reviewed": false,
+    "by": "map"
+  },
+  "skills.ai.items": {
+    "en": "Claude Code, Codex, GitHub Copilot, Cursor, Opencode, LLM APIs",
+    "ru": "Claude Code, Codex, GitHub Copilot, Cursor, Opencode, API моделей большого языка (LLM)",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "skills.ai.title": {
+    "en": "AI Agents/LLM",
+    "ru": "AI-агенты и LLM",
+    "reviewed": false,
+    "by": "map"
+  },
+  "skills.architecture.items": {
+    "en": "Microfrontends, component design, state management, SSR, REST APIs, HTTP/HTTPS",
+    "ru": "Микрофронтенды, проектирование компонентов, управление состоянием, SSR, REST-API, HTTP/HTTPS",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "skills.architecture.title": {
+    "en": "Architecture and APIs",
+    "ru": "Архитектура и API",
+    "reviewed": false,
+    "by": "map"
+  },
+  "skills.backend.items": {
+    "en": "Node.js, Go, PostgreSQL, Kotlin, SQL, data modelling",
+    "ru": "Node.js, Go, PostgreSQL, Kotlin, SQL, моделирование данных",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "skills.backend.title": {
+    "en": "Backend and data",
+    "ru": "Backend и данные",
+    "reviewed": false,
+    "by": "map"
+  },
+  "skills.delivery.items": {
+    "en": "Git, CI/CD, Docker, *nix, Figma, Jira, Confluence, technical documentation",
+    "ru": "Git, CI/CD, Docker, *nix, Figma, Jira, Confluence, техническая документация",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "skills.delivery.title": {
+    "en": "Delivery and collaboration",
+    "ru": "Релизы и совместная работа",
+    "reviewed": false,
+    "by": "map"
+  },
+  "skills.frontend.items": {
+    "en": "TypeScript, JavaScript (ES6+), React, Redux, HTML5, CSS3/SCSS, Next.js, Vite, Webpack, accessibility",
+    "ru": "TypeScript, JavaScript (ES6+), React, Redux, HTML5, CSS3/SCSS, Next.js, Vite, Webpack, доступность",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "skills.frontend.title": {
+    "en": "Frontend",
+    "ru": "Frontend",
+    "reviewed": false,
+    "by": "map"
+  },
+  "skills.quality.items": {
+    "en": "Jest, React Testing Library, Playwright, unit/integration testing, Core Web Vitals, Grafana, Sentry",
+    "ru": "Jest, React Testing Library, Playwright, модульное/интеграционное тестирование, Core Web Vitals, Grafana, Sentry",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "skills.quality.title": {
+    "en": "Quality and performance",
+    "ru": "Качество и производительность",
+    "reviewed": false,
+    "by": "map"
+  }
+}

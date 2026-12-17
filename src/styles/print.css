@@ -37,6 +37,14 @@
     /* break-inside: avoid; */
   }
 
+  /* Never print an element that has not scrolled into view yet — both for
+     Ctrl+P and for the generated résumé PDFs. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   .resume-entry {
     break-inside: avoid;
   }

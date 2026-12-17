@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { chapters } from '../../content/chapters'
 import { person, socials } from '../../content/person'
+import { resumeHref } from '../../i18n/locale'
 
 const nav = [{ label: 'Index', href: '/' }, ...chapters.map((c) => ({ label: c.short, href: c.href }))]
 
@@ -59,16 +60,25 @@ export function Header() {
           </Link>
 
           <nav className="nav" aria-label="Primary">
-            {nav.map((item) => (
-              <NavLink
-                key={item.href}
-                to={item.href}
-                end={item.href === '/'}
-                className={({ isActive }) => `nav__link${isActive ? ' is-active' : ''}`}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {nav.map((item) => {
+              const isResume = item.href === '/resume'
+              const to = isResume ? resumeHref() : item.href
+              return (
+                <NavLink
+                  key={item.href}
+                  to={to}
+                  end={item.href === '/'}
+                  className={({ isActive }) => {
+                    const active = isResume
+                      ? pathname === '/resume' || pathname === '/ru/resume'
+                      : isActive
+                    return `nav__link${active ? ' is-active' : ''}`
+                  }}
+                >
+                  {item.label}
+                </NavLink>
+              )
+            })}
           </nav>
 
           <div className="head-right">

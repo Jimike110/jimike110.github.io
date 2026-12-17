@@ -1,5 +1,7 @@
 export const person = {
   name: 'Michael Oladoye',
+  /** Fixed transliteration used on the Russian résumé — not machine-translated. */
+  nameRu: 'Майкл Оладое',
   firstName: 'Michael',
   lastName: 'Oladoye',
   mark: 'Jimike',
