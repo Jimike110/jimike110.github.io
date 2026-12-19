@@ -1,549 +1,301 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { chapters } from "../../content/chapters";
 import { person } from "../../content/person";
 import { projects } from "../../content/projects";
-import { ProjectVisual } from "../ui/ProjectVisual";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
-import { scrollToY } from "../../lib/scroll";
-import { experienceDuration } from "../../content/experience";
+import { resumeHref } from "../../i18n/locale";
+import { ProjectVisual } from "../ui/ProjectVisual";
+import { STRIPS, useBookMotion } from "./useBookMotion";
 
-const PAGE_COUNT = 2 + projects.length + 4;
-const LEAVES = PAGE_COUNT / 2;
+const number = (value: number) => String(value).padStart(2, "0");
+const names = projects.map(project => project.slug === "avito" ? "Avito" : project.title);
+const headlines = projects.map(project => project.confidential ? project.title : project.subtitle);
+const labels = ["Cover", "Contents", ...names, "Contact"];
+const last = labels.length - 1;
+const years = "2023 — 2026";
 
-function clamp(value: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, value));
-}
-
-function easeInOutCubic(t: number) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-}
-
-const railItems = [
-  { label: "Cover", page: 0 },
-  { label: "Contents", page: 1 },
-  { label: "Selected work", page: 2 },
-  { label: "About", page: 8 },
-  { label: "Experience", page: 9 },
-  { label: "Contact", page: 10 },
-];
-
-function CoverPage() {
+function Cover() {
   return (
-    <div className="page page--cover">
-      <div className="cover">
-        <div className="cover__frame">
-          <div className="cover__top">
-            <span>Jimike · Vol. 01</span>
-            <span>{new Date().getFullYear()}</span>
-          </div>
-          <div>
-            <h1 className="cover__title">
-              Michael
-              <em>Oladoye</em>
-            </h1>
-            <p className="cover__role">Software Engineer</p>
-            <div className="cover__rule" />
-            <p className="cover__statement">
-              Building thoughtful products, one problem at a time.
-            </p>
-          </div>
-          <div className="cover__bottom">
-            <div>Saint Petersburg</div>
-            <div className="cover__seal" aria-hidden="true">
-              MO
-            </div>
-          </div>
-        </div>
+    <div className="book-cover">
+      <div><span>{person.mark}</span><span>Portfolio</span></div>
+      <div>
+        <h1>{person.firstName}<em>{person.lastName}</em></h1>
+        <p>{person.role}, {years}</p>
       </div>
+      <div><span>Saint Petersburg</span><span>Vol. 01</span></div>
     </div>
   );
 }
 
-function ContentsPage() {
+function Headline() {
+  const [lead, ...end] = person.tagline.split(", ");
+  return <>{lead}{end.length > 0 && <>, <em>{end.join(", ")}</em></>}</>;
+}
+
+function Page({ label, detail, page, children }: {
+  label: string;
+  detail: string;
+  page: number;
+  children: ReactNode;
+}) {
   return (
-    <div className="page">
-      <header className="page__head">
-        <span className="accent">Contents</span>
-        <span>Vol. 01</span>
-      </header>
-      <div className="page__body">
-        <h2 className="toc__title">
-          Seven chapters,
-          <br />
-          <em className="em">one engineer.</em>
-        </h2>
-        <p className="toc__sub">Saint Petersburg · 2026</p>
-        <div className="toc">
-          {chapters.map((chapter) => (
-            <Link className="toc__row" to={chapter.href} key={chapter.href}>
-              <span className="toc__n">{chapter.n}</span>
-              <span className="toc__label">{chapter.label}</span>
-              <span className="toc__dots" aria-hidden="true" />
-              <span className="toc__page">
-                {String(chapter.page).padStart(2, "0")}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
-      <footer className="page__foot">
-        <span>01</span>
-        <span>Michael Oladoye</span>
-      </footer>
+    <div className="book-page">
+      <div className="book-folio"><span>{label}</span><span>{detail}</span></div>
+      {children}
+      <span className="book-number">{number(page)}</span>
     </div>
   );
 }
 
-function ProjectPage({ index }: { index: number }) {
+function Story({ index }: { index: number }) {
   const project = projects[index];
-  const pageNumber = String(index + 2).padStart(2, "0");
-
   return (
-    <div className="page">
-      <header className="page__head">
-        <span className="accent">Selected work</span>
-        <span>
-          {String(index + 1).padStart(2, "0")} /{" "}
-          {String(projects.length).padStart(2, "0")}
-        </span>
-      </header>
-      <div className="page__body">
-        <div className="bp__media">
-          <ProjectVisual project={project} variant="book" index={index} />
-        </div>
-        <div className="bp__meta">
-          <span>{project.category}</span>
-          <span>{project.year}</span>
-        </div>
-        <h3 className="bp__title">{project.title}</h3>
-        <p className="bp__summary">{project.summary}</p>
-        <div className="bp__foot">
-          <div className="bp__tags">
-            {project.stack.slice(0, 3).map((item) => (
-              <span className="bp__tag" key={item}>
-                {item}
-              </span>
-            ))}
-          </div>
-          <Link
-            className="bp__link"
-            to={`/work/${project.slug}`}
-            data-cursor="Read"
-          >
-            Read case study
-          </Link>
-        </div>
-      </div>
-      <footer className="page__foot">
-        <span>{pageNumber}</span>
-        <span>Michael Oladoye</span>
-      </footer>
-    </div>
+    <Page label={`${number(index + 1)} — ${names[index]}`} detail={project.year} page={4 + 2 * index}>
+      <span className="book-chip">{project.category}</span>
+      <h3>{headlines[index]}</h3>
+      <p>{project.summary}</p>
+      <dl className="book-meta">
+        <div><dt>Role</dt><dd>{project.role}</dd></div>
+        {project.duration && <div><dt>Time</dt><dd>{project.duration}</dd></div>}
+      </dl>
+      <div className="book-tags">{project.stack.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
+      <CaseLink index={index} />
+    </Page>
   );
 }
 
-function AboutPage() {
-  return (
-    <div className="page">
-      <header className="page__head">
-        <span className="accent">About</span>
-        <span>08</span>
-      </header>
-      <div className="page__body">
-        <span className="bk-label">A short version</span>
-        <h2 className="bk-title">
-          From Ibadan to <em>Saint Petersburg.</em>
-        </h2>
-        <p className="bk-copy">
-          I’m a software engineer from Nigeria, studying Informatics and
-          Computer Engineering at ITMO University. I care about how a product
-          works as a whole: the interface, the data behind it and the decisions
-          that connect them.
-        </p>
-        <p className="bk-copy">
-          I’ve spent more than three years building software: first frontend
-          systems, then full-stack products, and most recently production
-          software at Avito. I keep learning, and I take the craft seriously.
-        </p>
-        <div className="bk-stats">
-          <div>
-            <div className="bk-stat__v">02</div>
-            <div className="bk-stat__l">Countries</div>
-          </div>
-          <div>
-            <div className="bk-stat__v">06</div>
-            <div className="bk-stat__l">Projects</div>
-          </div>
-          <div>
-            <div className="bk-stat__v">{experienceDuration}+</div>
-            <div className="bk-stat__l">Years building</div>
-          </div>
-        </div>
+function CaseLink({ index }: { index: number }) {
+  return <Link className="book-link" to={`/work/${projects[index].slug}`}>Read the case study ↗</Link>;
+}
+
+function LeftPage({ spread }: { spread: number }) {
+  if (spread === 0) return null;
+  if (spread === 1) return (
+    <Page label={person.mark} detail="Saint Petersburg" page={2}>
+      <span className="book-status">{person.availability}</span>
+      <h2><Headline /></h2>
+      <p>{person.name} — {person.role}</p>
+      <div className="book-tags">
+        {["React", "TypeScript", "Go", "PostgreSQL"].map(tag => <span key={tag}>{tag}</span>)}
       </div>
-      <footer className="page__foot">
-        <span>08</span>
-        <span>Michael Oladoye</span>
-      </footer>
-    </div>
+    </Page>
+  );
+  if (spread === last) return (
+    <Page label="About" detail={person.name} page={spread * 2}>
+      <img className="book-portrait" src={`/${person.portrait}`} alt={person.name} />
+      <p>{person.role} from {person.origin}, studying at {person.university} in {person.location}.</p>
+      <div className="book-actions"><Link to="/about">About ↗</Link><Link to="/experience">Experience ↗</Link></div>
+    </Page>
+  );
+  return <Story index={spread - 2} />;
+}
+
+type Jump = (index: number) => void;
+
+function RightPage({ spread, jump }: { spread: number; jump?: Jump }) {
+  if (spread === 0) return <Cover />;
+  if (spread === 1) return (
+    <Page label="Contents" detail={years} page={3}>
+      <h2 className="book-index-title">Selected <em>work</em></h2>
+      <ol className="book-index">
+        {projects.map((project, i) => (
+          <li key={project.slug}>
+            <a href={`/work/${project.slug}`} onClick={event => {
+              if (!jump || event.metaKey || event.ctrlKey || event.shiftKey) return;
+              event.preventDefault();
+              jump(i + 2);
+            }}>
+              <b>{number(i + 1)}</b>{names[i]}<i /><span>p. {number(4 + 2 * i)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </Page>
+  );
+  if (spread === last) return (
+    <Page label="Contact" detail="The next chapter" page={spread * 2 + 1}>
+      <h2>Have a problem <em>worth solving?</em></h2>
+      <a className="book-mail" href={`mailto:${person.email}`}>{person.email}</a>
+      <div className="book-actions">
+        <Link to="/contact">Let’s talk ↗</Link>
+        <Link to={resumeHref()}>Résumé ↗</Link>
+      </div>
+    </Page>
+  );
+  const index = spread - 2;
+  const project = projects[index];
+  return (
+    <Page label={project.category} detail={`${number(index + 1)} / ${number(projects.length)}`} page={spread * 2 + 1}>
+      <div className="book-plate">
+        <ProjectVisual project={project} variant="book" index={index} />
+      </div>
+      <div className="book-credit"><span>{names[index]}, {project.year}</span>{project.category}</div>
+    </Page>
   );
 }
 
-function ExperiencePage() {
+function Caption({ active }: { active: number }) {
+  const project = projects[active - 2];
   return (
-    <div className="page">
-      <header className="page__head">
-        <span className="accent">Experience</span>
-        <span>09</span>
-      </header>
-      <div className="page__body">
-        <span className="bk-label">Where I’ve worked</span>
-        <h2 className="bk-title">
-          The <em>timeline.</em>
-        </h2>
-        <div className="bk-timeline">
-          <div className="bk-tl">
-            <span className="bk-tl__date">Nov ’26 — Present</span>
-            <div>
-              <div className="bk-tl__role">Full-stack Software Engineer</div>
-              <div className="bk-tl__org">CodeX</div>
-            </div>
-          </div>
-          <div className="bk-tl">
-            <span className="bk-tl__date">Jan — Oct ’26</span>
-            <div>
-              <div className="bk-tl__role">Software Engineer</div>
-              <div className="bk-tl__org">Avito</div>
-            </div>
-          </div>
-          <div className="bk-tl">
-            <span className="bk-tl__date">Mar ’24 — Jan ’26</span>
-            <div>
-              <div className="bk-tl__role">Full-stack Developer</div>
-              <div className="bk-tl__org">Jimike Codes</div>
-            </div>
-          </div>
-          <div className="bk-tl">
-            <span className="bk-tl__date">Aug ’23 — Mar ’24</span>
-            <div>
-              <div className="bk-tl__role">Frontend Developer Intern</div>
-              <div className="bk-tl__org">SkailleUp</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <footer className="page__foot">
-        <span>09</span>
-        <span>Michael Oladoye</span>
-      </footer>
-    </div>
-  );
-}
-
-function ContactPage() {
-  return (
-    <div className="page">
-      <header className="page__head">
-        <span className="accent">Contact</span>
-        <span>10</span>
-      </header>
-      <div className="page__body">
-        <span className="bk-label">The next chapter</span>
-        <h2 className="bk-title">
-          Have a problem <em>worth solving?</em>
-        </h2>
-        <p className="bk-copy">
-          A product to build, a team to join, or an engineering challenge that
-          needs a thoughtful pair of hands. I’d like to hear about it.
-        </p>
-        <a className="bk-contact__mail" href={`mailto:${person.email}`}>
-          {person.email}
-        </a>
-        <div className="bk-links">
-          <a href={person.github} target="_blank" rel="noreferrer noopener">
-            GitHub
-          </a>
-          <a href={person.linkedin} target="_blank" rel="noreferrer noopener">
-            LinkedIn
-          </a>
-          <a href={person.telegram} target="_blank" rel="noreferrer noopener">
-            Telegram
-          </a>
-        </div>
-      </div>
-      <footer className="page__foot">
-        <span>10</span>
-        <span>Saint Petersburg · 2026</span>
-      </footer>
-    </div>
-  );
-}
-
-function ColophonPage() {
-  return (
-    <div className="page">
-      <div className="colophon">
-        <div className="colophon__mark">MO</div>
-        <div className="colophon__title">End of Vol. 01</div>
-        <p className="colophon__copy">
-          Set in Newsreader and Inter Tight
-          <br />
-          Built with React, TypeScript and Vite
-          <br />© 2026 Michael Oladoye
-        </p>
+    <div className="book-caption">
+      <div key={active}>
+        <small>{active === 0 ? "Vol. 01 — Saint Petersburg" : labels[active]}</small>
+        <h3>
+          {active === 0 && <Headline />}
+          {active === 1 && <>{projects.length} projects, <em>{years}.</em></>}
+          {project && headlines[active - 2]}
+          {active === last && <>Have a problem <em>worth solving?</em></>}
+        </h3>
+        {project && <CaseLink index={active - 2} />}
+        {active === last && <Link className="book-link" to="/about">About {person.firstName} ↗</Link>}
       </div>
     </div>
   );
 }
 
-const pages = [
-  { key: "cover", label: "Cover", node: <CoverPage /> },
-  { key: "contents", label: "Contents", node: <ContentsPage /> },
-  ...projects.map((project, index) => ({
-    key: project.slug,
-    label: project.title,
-    node: <ProjectPage index={index} />,
-  })),
-  { key: "about", label: "About", node: <AboutPage /> },
-  { key: "experience", label: "Experience", node: <ExperiencePage /> },
-  { key: "contact", label: "Contact", node: <ContactPage /> },
-  { key: "colophon", label: "Colophon", node: <ColophonPage /> },
-];
-
-export function Book() {
-  const isMobile = useMediaQuery("(max-width: 860px)");
-  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const reader = isMobile || reducedMotion;
-
-  const sectionRef = useRef<HTMLElement>(null);
-  const bookRef = useRef<HTMLDivElement>(null);
-  const leafRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const currentLeaf = useRef(0);
-  const [activePage, setActivePage] = useState(0);
-  const activeRef = useRef(0);
-
-  useEffect(() => {
-    if (reader) return;
-    const section = sectionRef.current;
-    const book = bookRef.current;
-    if (!section || !book) return;
-
-    let raf = 0;
-    let current = 0;
-
-    const update = () => {
-      const total = section.offsetHeight - window.innerHeight;
-      const top = section.getBoundingClientRect().top;
-      const progress = clamp(total > 0 ? -top / total : 0, 0, 1);
-      const target = progress * LEAVES;
-
-      current += (target - current) * 0.16;
-      if (Math.abs(target - current) < 0.0004) current = target;
-      currentLeaf.current = current;
-
-      book.style.setProperty("--p", progress.toFixed(4));
-      section.style.setProperty("--p", progress.toFixed(4));
-
-      for (let i = 0; i < leafRefs.current.length; i += 1) {
-        const leaf = leafRefs.current[i];
-        if (!leaf) continue;
-        const local = clamp(current - i, 0, 1);
-        const angle = -180 * easeInOutCubic(local);
-        leaf.style.transform = `rotateY(${angle}deg)`;
-        leaf.style.zIndex = angle < -90 ? String(200 + i) : String(200 - i);
-      }
-
-      const pageIndex = Math.min(PAGE_COUNT - 1, Math.round(current * 2));
-      if (pageIndex !== activeRef.current) {
-        activeRef.current = pageIndex;
-        setActivePage(pageIndex);
-      }
-
-      raf = requestAnimationFrame(update);
-    };
-
-    raf = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(raf);
-  }, [reader]);
-
-  const goToLeaf = (leaf: number) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const total = section.offsetHeight - window.innerHeight;
-    const progress = clamp(leaf / LEAVES, 0, 1);
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    scrollToY(top + progress * total);
-  };
-
-  const goToPage = (page: number) => {
-    goToLeaf(page % 2 === 0 ? page / 2 : (page + 1) / 2);
-  };
-
-  useEffect(() => {
-    if (reader) return;
-    const onKey = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
-      const section = sectionRef.current;
-      if (!section) return;
-      const rect = section.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      if (
-        event.key === "ArrowRight" ||
-        event.key === "ArrowDown" ||
-        event.key === "PageDown"
-      ) {
-        event.preventDefault();
-        goToLeaf(Math.floor(currentLeaf.current) + 1);
-      }
-      if (
-        event.key === "ArrowLeft" ||
-        event.key === "ArrowUp" ||
-        event.key === "PageUp"
-      ) {
-        event.preventDefault();
-        goToLeaf(Math.ceil(currentLeaf.current) - 1);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [reader]);
-
-  if (reader) {
-    return (
-      <section
-        className="book-mobile"
-        style={reducedMotion && !isMobile ? { display: "block" } : undefined}
-      >
-        <div className="book-mobile__intro">
-          <span className="label muted">Vol. 01 · 2026</span>
-          <h1>
-            Michael
-            <br />
-            <em className="em">Oladoye</em>
-          </h1>
-          <p>{person.tagline}</p>
+// Each joint inherits the previous joint's rotation. Only the moving sheet is
+// sliced. At rest the pages are ordinary, selectable HTML with working links.
+function TurningSheet({ index }: { index: number }) {
+  let child: ReactNode = null;
+  for (let i = STRIPS - 1; i >= 0; i--) {
+    child = (
+      <div className="book-strip" style={{ "--i": i } as CSSProperties}>
+        <div className="book-face book-front">
+          <div className="book-surface"><RightPage spread={index} /></div>
         </div>
-        <div className="book-mobile__pages">
-          {pages
-            .filter((page) => page.key !== "cover")
-            .map((page, index) => (
-              <div key={page.key}>
-                <div className="book-mobile__page">{page.node}</div>
-                <div className="book-mobile__caption">
-                  <span>{page.label}</span>
-                  <span>
-                    {String(index + 2).padStart(2, "0")} /{" "}
-                    {String(PAGE_COUNT).padStart(2, "0")}
-                  </span>
-                </div>
-              </div>
-            ))}
+        <div className="book-face book-back">
+          <div className="book-surface"><LeftPage spread={index + 1} /></div>
         </div>
-      </section>
+        {child}
+      </div>
     );
   }
+  return <div className="book-sheet" aria-hidden="true" inert>{child}</div>;
+}
 
-  const activeLabel = pages[activePage]?.label ?? "Cover";
-  const activeRail = railItems.reduce((best, item) =>
-    Math.abs(item.page - activePage) < Math.abs(best.page - activePage)
-      ? item
-      : best
-  );
-
+function Entrance() {
+  const overlay = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = overlay.current!;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("book-seen") === "yes";
+    } catch { /* Storage can be disabled in private browsing. */ }
+    const counter = node.querySelector("b")!;
+    const assets = [`/${person.portrait}`, ...projects.flatMap(p => p.coverSet ?? (p.cover ? [p.cover] : []))];
+    let loaded = 0;
+    const images = assets.map(src => {
+      const image = new Image();
+      image.onload = image.onerror = () => { loaded++; };
+      image.src = src;
+      return image;
+    });
+    const start = performance.now();
+    const duration = seen ? 300 : 1300;
+    node.toggleAttribute("data-quick", seen);
+    let request = 0;
+    let timer = 0;
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      const done = (t === 1 && loaded === assets.length) || elapsed > 4000;
+      const percent = done ? 100 : Math.floor(100 * Math.min(t, t * 0.7 + 0.3 * loaded / assets.length));
+      counter.textContent = number(percent);
+      node.style.setProperty("--loaded", percent + "%");
+      if (!done) {
+        request = requestAnimationFrame(tick);
+        return;
+      }
+      timer = window.setTimeout(() => {
+        node.setAttribute("data-ready", "");
+        try { sessionStorage.setItem("book-seen", "yes"); } catch { /* Optional. */ }
+      }, 250);
+    };
+    request = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(request);
+      clearTimeout(timer);
+      images.forEach(image => { image.onload = image.onerror = null; });
+    };
+  }, []);
   return (
-    <section
-      className="book-section"
-      ref={sectionRef}
-      style={{ height: `${100 + LEAVES * 78}vh` }}
-      aria-label="Portfolio book"
-    >
+    <div className="book-load" ref={overlay} aria-hidden="true">
+      <span>Vol. 01 — {person.name}</span><b>00</b><i />
+    </div>
+  );
+}
+
+function AnimatedBook() {
+  const { root, index, active, turning, jump } = useBookMotion(last);
+  const right = index + Number(turning);
+  return (
+    <section className="book-section" ref={root} aria-label="Portfolio book"
+      style={{ height: `${(last + 1) * 100}svh`, "--strips": STRIPS } as CSSProperties}>
       <div className="book-sticky">
-        <div
-          className="book-stage"
-          onClick={(event) => {
-            const target = event.target as HTMLElement;
-            if (target.closest("a, button")) return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            const forward = event.clientX > rect.left + rect.width / 2;
-            goToLeaf(Math.floor(currentLeaf.current) + (forward ? 1 : -1));
+        <Entrance />
+        <div className="book-stage"
+          onPointerMove={event => {
+            if (event.pointerType !== "mouse") return;
+            const stage = event.currentTarget;
+            const bounds = stage.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width;
+            const y = (event.clientY - bounds.top) / bounds.height;
+            stage.style.setProperty("--ry", `${6 * (x - 0.5)}deg`);
+            stage.style.setProperty("--rx", `${5 * (0.5 - y)}deg`);
+            stage.style.setProperty("--foil-x", `${20 + 60 * x}%`);
+            stage.style.setProperty("--light-x", `${100 * x}%`);
+            stage.style.setProperty("--light-y", `${100 * y}%`);
           }}
-        >
-          <div className="book" ref={bookRef}>
-            <div className="book__shadow" aria-hidden="true" />
-            <div className="book__under book__under--left" aria-hidden="true" />
-            <div className="book__under book__under--right" aria-hidden="true">
-              <span
-                className="cover__seal"
-                style={{ position: "absolute", right: 34, bottom: 34 }}
-              >
-                MO
-              </span>
+          onPointerLeave={({ currentTarget }) => {
+            currentTarget.style.removeProperty("--ry");
+            currentTarget.style.removeProperty("--rx");
+          }}>
+          <div className="book" data-closed={active === 0}
+            style={{ "--left-stack": 1 + Math.max(0, index - 1) / 2,
+              "--right-stack": 1 + (last - Math.max(1, index)) / 2 } as CSSProperties}>
+            <div className="book-shadow" />
+            <div className="book-ribbon" />
+            <div className="book-spread" onClick={event => {
+              const target = event.target as HTMLElement;
+              if (target.closest("a,button") || window.getSelection()?.toString()) return;
+              jump(target.closest(".book-left") ? index - 1 : index + 1);
+            }}>
+              {index > 0 && <div className="book-side book-left" data-cursor="Back">
+                <LeftPage spread={index} />
+              </div>}
+              <div className="book-side book-right" inert={turning}
+                data-cursor={index === 0 ? "Open" : index === last ? undefined : "Turn"}>
+                <RightPage spread={right} jump={jump} />
+              </div>
+              {turning && <TurningSheet index={index} />}
+              <div className="book-cast" />
             </div>
-            <div className="book__edge book__edge--left" aria-hidden="true" />
-            <div className="book__edge book__edge--right" aria-hidden="true" />
-
-            {Array.from({ length: LEAVES }).map((_, index) => {
-              const front = pages[index * 2];
-              const back = pages[index * 2 + 1];
-              return (
-                <div
-                  className="leaf"
-                  key={front?.key ?? index}
-                  ref={(node) => {
-                    leafRefs.current[index] = node;
-                  }}
-                >
-                  <div className="leaf__face leaf__face--front">
-                    {front?.node}
-                  </div>
-                  <div className="leaf__face leaf__face--back">
-                    {back?.node}
-                  </div>
-                </div>
-              );
-            })}
-
-            <div className="book__spine" aria-hidden="true" />
           </div>
         </div>
-
-        <nav className="book-rail" aria-label="Book chapters">
-          {railItems.map((item) => (
-            <button
-              type="button"
-              key={item.label}
-              className={`book-rail__item${
-                activeRail.label === item.label ? " is-active" : ""
-              }`}
-              onClick={() => goToPage(item.page)}
-            >
-              {item.label}
-            </button>
+        <Caption active={active} />
+        <nav className="book-rail" aria-label="Book chapters" inert={active === 0}>
+          {labels.map((label, i) => (
+            <button key={label} type="button" aria-current={i === active ? "page" : undefined}
+              onClick={() => jump(i)}>{label.length > 16 ? label.split(" ")[0] : label}</button>
           ))}
         </nav>
-
-        <div className="book-caption">
-          <span className="book-caption__num">
-            {String(activePage + 1).padStart(2, "0")}
-          </span>
-          <span>{activeLabel}</span>
-        </div>
-
-        <div className="book-count">
-          {String(activePage + 1).padStart(2, "0")} /{" "}
-          {String(PAGE_COUNT).padStart(2, "0")}
-        </div>
-
-        <div className="book-cue" aria-hidden="true">
-          <span>{activePage === 0 ? "Scroll to open" : "Turn the page"}</span>
-          <span className="book-cue__line" />
-        </div>
-
-        <Link to="/work" className="sr-only">
-          Skip the book and view selected work
-        </Link>
+        <div className="book-cue" aria-hidden="true">Scroll to open ↓</div>
       </div>
+    </section>
+  );
+}
+
+export function Book() {
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  if (!reduced) return <AnimatedBook />;
+  return (
+    <section className="book-reader" aria-label="Portfolio book">
+      {labels.map((label, index) => (
+        <div key={label}>
+          <LeftPage spread={index} />
+          <RightPage spread={index} />
+        </div>
+      ))}
     </section>
   );
 }
