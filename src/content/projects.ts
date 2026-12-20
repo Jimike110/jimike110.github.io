@@ -483,6 +483,7 @@ export const projects: Project[] = [
   {
     slug: "avito",
     title: "Engineering communication experiences at Avito",
+    shortTitle: "Avito",
     subtitle: "Production frontend inside CRM Growth and Communications",
     category: "Professional",
     year: "2026",

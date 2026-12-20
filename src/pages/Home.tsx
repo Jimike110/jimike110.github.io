@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { ProjectIndex } from "../components/ProjectIndex";
 import { Book } from "../components/book/Book";
 import { ArrowLink } from "../components/ui/ArrowLink";
 import { Reveal } from "../components/ui/Reveal";
@@ -26,20 +26,6 @@ const tools = [
   "Git",
 ];
 
-function Arrow() {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      width="14"
-      height="14"
-      aria-hidden="true"
-    >
-      <path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
-
 export function Home() {
   usePageMeta(
     "Michael Oladoye — Software Engineer",
@@ -50,53 +36,7 @@ export function Home() {
     <main id="main">
       <Book />
 
-      <section className="section" id="work">
-        <div className="shell">
-          <SectionHead
-            n="01"
-            label="Selected work"
-            title={
-              <>
-                Six projects, <em>one thread.</em>
-              </>
-            }
-            aside={
-              <p>
-                Product engineering, full-stack systems, mobile and production
-                frontend work. Each project starts with a real problem, not a
-                template.
-              </p>
-            }
-          />
-
-          <div>
-            {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.04}>
-                <Link
-                  className="work-row"
-                  to={`/work/${project.slug}`}
-                  data-cursor="Read"
-                >
-                  <span className="work-row__num">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="work-row__title">{project.title}</span>
-                  <span className="work-row__cat">{project.category}</span>
-                  <span className="work-row__year">{project.year}</span>
-                  <span className="work-row__arrow">
-                    <Arrow />
-                  </span>
-                  <span className="work-row__summary">{project.summary}</span>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
-
-          <div style={{ marginTop: 30 }}>
-            <ArrowLink href="/work">View the full index</ArrowLink>
-          </div>
-        </div>
-      </section>
+      <ProjectIndex />
 
       <section className="section section--paper" id="about">
         <div className="shell">
@@ -152,7 +92,7 @@ export function Home() {
               <div className="stat__label">Countries</div>
             </div>
             <div>
-              <div className="stat__value">06</div>
+              <div className="stat__value">{String(projects.length).padStart(2, "0")}</div>
               <div className="stat__label">Selected projects</div>
             </div>
             <div>

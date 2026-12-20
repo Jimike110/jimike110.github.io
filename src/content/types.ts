@@ -30,6 +30,8 @@ export interface Challenge {
 export interface Project {
   slug: string
   title: string
+  /** Compact name for the book and homepage index. */
+  shortTitle?: string
   subtitle: string
   category: ProjectCategory
   year: string

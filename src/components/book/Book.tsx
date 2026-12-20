@@ -8,7 +8,7 @@ import { ProjectVisual } from "../ui/ProjectVisual";
 import { STRIPS, useBookMotion } from "./useBookMotion";
 
 const number = (value: number) => String(value).padStart(2, "0");
-const names = projects.map(project => project.slug === "avito" ? "Avito" : project.title);
+const names = projects.map(project => project.shortTitle ?? project.title);
 const headlines = projects.map(project => project.confidential ? project.title : project.subtitle);
 const labels = ["Cover", "Contents", ...names, "Contact"];
 const last = labels.length - 1;
