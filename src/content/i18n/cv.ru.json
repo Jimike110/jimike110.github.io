@@ -89,6 +89,18 @@
     "reviewed": false,
     "by": "deepl"
   },
+  "exp.codex.b0": {
+    "en": "Development of Hawk (error and performance monitoring, similar to Sentry) using TypeScript, React, and server-side APIs",
+    "ru": "Разработка Hawk (мониторинг ошибок и производительности, аналогичный Sentry) с использованием TypeScript, React и серверных API",
+    "reviewed": false,
+    "by": "deepl"
+  },
+  "exp.codex.b1": {
+    "en": "Designing Hawk Harness — an execution environment for autonomous AI agents: action validation and self-correction loops based on tests and diagnostic signals",
+    "ru": "Разработка Hawk Harness — среды выполнения для автономных агентов искусственного интеллекта: проверка действий и циклы самокорректировки на основе тестов и диагностических сигналов",
+    "reviewed": false,
+    "by": "deepl"
+  },
   "exp.codex.location": {
     "en": "Remote",
     "ru": "Удалённо",

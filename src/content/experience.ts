@@ -1,6 +1,7 @@
 import type { ExperienceEntry } from "./types";
 
-export const experienceDuration = new Date().getUTCFullYear() - new Date("2023-08-14").getUTCFullYear();
+export const experienceDuration =
+  new Date().getUTCFullYear() - new Date("2023-08-14").getUTCFullYear();
 
 export const experience: ExperienceEntry[] = [
   {
@@ -15,9 +16,18 @@ export const experience: ExperienceEntry[] = [
     summary:
       "Building high-quality, full-valued, open-source products on a global scale",
     bullets: [
-      // "Helped extract the mobile Notification Center from a monolithic application into a standalone microfrontend while preserving the existing user flow.",
+      "Development of Hawk (error and performance monitoring, similar to Sentry) using TypeScript, React, and server-side APIs",
+      "Designing Hawk Harness — an execution environment for autonomous AI agents: action validation and self-correction loops based on tests and diagnostic signals",
     ],
-    tags: ["React", "TypeScript", "Redux", "Go", "Kotlin", "Microfrontends"],
+    tags: [
+      "React",
+      "TypeScript",
+      "Redux",
+      "Node.js",
+      "AI/LLM",
+      "AI Agents",
+      "Harness Engineering",
+    ],
   },
   {
     id: "avito",

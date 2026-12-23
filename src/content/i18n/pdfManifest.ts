@@ -13,6 +13,6 @@ export interface PdfInfo {
 }
 
 export const pdfManifest: Record<"en" | "ru", PdfInfo | null> = {
-  en: { file: "Oladoye-Michael-CV-EN.pdf", generatedAt: "2026-12-05T19:54:21.102Z", contentHash: "cebe0271e67a8f3f" },
-  ru: { file: "Oladoye-Michael-CV-RU.pdf", generatedAt: "2026-12-05T19:54:21.102Z", contentHash: "b64403eeab1967a9" },
+  en: { file: "Oladoye-Michael-CV-EN.pdf", generatedAt: "2026-12-23T21:04:45.597Z", contentHash: "28b7e61b8c83ed5e" },
+  ru: { file: "Oladoye-Michael-CV-RU.pdf", generatedAt: "2026-12-23T21:04:45.597Z", contentHash: "9d6c27842513532f" },
 };
