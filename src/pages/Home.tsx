@@ -5,7 +5,7 @@ import { Reveal } from "../components/ui/Reveal";
 import { SectionHead } from "../components/ui/SectionHead";
 import { notes } from "../content/notes";
 import { person } from "../content/person";
-import { projects } from "../content/projects";
+import { featuredProjects as projects } from "../content/projects";
 import { services } from "../content/services";
 import { experience, experienceDuration } from "../content/experience";
 import { usePageMeta } from "../hooks/usePageMeta";

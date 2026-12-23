@@ -412,6 +412,12 @@
   transition: transform 0.9s var(--ease);
 }
 
+/* Avoid a cloth-coloured fringe around screenshots on rotated pages. */
+.pv--book:has(> img) {
+  background: transparent;
+  border: none;
+}
+
 .pv--card {
   aspect-ratio: 4 / 3;
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { person } from "../../content/person";
-import { projects } from "../../content/projects";
+import { featuredProjects as projects } from "../../content/projects";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { resumeHref } from "../../i18n/locale";
 import { ProjectVisual } from "../ui/ProjectVisual";
@@ -182,7 +182,10 @@ function Entrance() {
       seen = sessionStorage.getItem("book-seen") === "yes";
     } catch { /* Storage can be disabled in private browsing. */ }
     const counter = node.querySelector("b")!;
-    const assets = [`/${person.portrait}`, ...projects.flatMap(p => p.coverSet ?? (p.cover ? [p.cover] : []))];
+    // Responsive previews load at their layout width. Avoid fetching full case-study images here.
+    const assets = [`/${person.portrait}`, ...projects.flatMap(p =>
+      p.previewWidths?.length ? [] : p.coverSet ?? p.portraitCover ?? p.cover ?? []
+    )];
     let loaded = 0;
     const images = assets.map(src => {
       const image = new Image();

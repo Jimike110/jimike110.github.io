@@ -32,7 +32,7 @@ npm run preview
 ## Pages
 
 - `/` — scroll-driven book and portfolio introduction
-- `/work` and `/work/:slug` — project index and six case studies
+- `/work` and `/work/:slug` — all case studies, including the professional Avito write-up
 - `/about`, `/experience`, `/services`, `/notes`, `/resume`, `/contact`
 - `/ru/resume` — the résumé in Russian (same content, other language)
 - `/archive` — earlier projects
@@ -40,6 +40,8 @@ npm run preview
 Notes intentionally show an empty state until real writing is ready. No sample articles, testimonials, client claims or unverified performance metrics are fabricated. Recognition that still needs documentary confirmation is labelled in the experience page.
 
 ## Themes and accessibility
+
+Edit `src/content/projects.ts` to change the selection. Array order determines the ranking and next-project links. Set `featured: true` to include an entry in the homepage book and index. The separate `resumeDisplay` flag controls résumé inclusion. Use `portraitCover` and `portraitAlt` for a dedicated vertical screenshot. Additional studies live in `src/content/archive.ts`.
 
 Both visual presets are available in the theme switcher: Folia (ivory, burgundy and gold) and Forest (ivory, green and gold). The selected theme is saved in local storage. The site includes keyboard-accessible navigation, semantic landmarks, focus states, reduced-motion handling, a mobile reading layout and a print stylesheet for the résumé.
 

@@ -105,6 +105,13 @@
   color: var(--ink-2);
 }
 
+.case-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+
 .case-hero .meta-grid {
   margin-top: clamp(30px, 4vw, 48px);
 }
@@ -989,6 +996,15 @@
   height: 100%;
   object-fit: cover;
   transition: transform 0.8s var(--ease);
+}
+
+.archive-card__type {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: var(--cloth-deep);
+  color: var(--foil-light);
+  font: italic 300 clamp(32px, 5vw, 72px) var(--serif);
 }
 
 .archive-card:hover .archive-card__media img {

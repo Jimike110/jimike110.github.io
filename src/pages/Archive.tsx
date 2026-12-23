@@ -5,7 +5,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 export function Archive() {
   usePageMeta(
     'Archive — Michael Oladoye',
-    'Earlier experiments and visual studies: NEVARIA and MARKETPLACE.',
+    'Interactive timelines, an exercise browser and visual design studies.',
   )
 
   return (
@@ -20,8 +20,7 @@ export function Archive() {
             Earlier <em>experiments.</em>
           </h1>
           <p className="page-hero__lede">
-            Visual and product studies from before the current work. Kept here for context, not as the main
-            argument.
+            Smaller projects exploring navigation, animation and visual design.
           </p>
         </div>
       </section>
@@ -39,7 +38,11 @@ export function Archive() {
                 data-cursor="Open"
               >
                 <div className="archive-card__media">
-                  <img src={project.image} alt={project.title} loading="lazy" />
+                  {project.image ? (
+                    <img src={project.image} alt={project.title} loading="lazy" />
+                  ) : (
+                    <span className="archive-card__type" aria-hidden="true">{project.title.split(' ')[0]}</span>
+                  )}
                 </div>
                 <h3>{project.title}</h3>
                 <p>

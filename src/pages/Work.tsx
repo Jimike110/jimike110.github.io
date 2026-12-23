@@ -4,7 +4,6 @@ import { ArrowLink } from '../components/ui/ArrowLink'
 import { ProjectVisual } from '../components/ui/ProjectVisual'
 import { Reveal } from '../components/ui/Reveal'
 import { categories, projects } from '../content/projects'
-import type { ProjectCategory } from '../content/types'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { resumeHref } from '../i18n/locale'
 
@@ -22,15 +21,13 @@ function Arrow() {
 export function Work() {
   usePageMeta(
     'Selected work — Michael Oladoye',
-    'Six selected projects across product engineering, full-stack systems, mobile and production frontend work.',
+    'Engineering case studies covering ordering, AI tools, travel, student support, parking, banking and professional frontend work.',
   )
 
   const [filter, setFilter] = useState<Filter>('All')
   const [view, setView] = useState<View>('grid')
 
-  const filtered: ProjectCategory[] | null =
-    filter === 'All' ? null : ([filter] as ProjectCategory[])
-  const visible = filtered ? projects.filter((p) => filtered.includes(p.category)) : projects
+  const visible = filter === 'All' ? projects : projects.filter(p => p.category === filter)
 
   return (
     <main id="main" className="page-main">

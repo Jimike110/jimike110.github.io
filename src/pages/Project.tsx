@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ProjectVisual } from '../components/ui/ProjectVisual'
 import { TagList } from '../components/ui/TagList'
+import { ArrowLink } from '../components/ui/ArrowLink'
 import { getNextProject, getProject, projects } from '../content/projects'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { NotFound } from './NotFound'
@@ -32,6 +33,13 @@ export function Project() {
             </div>
             <h1 className="case-hero__title">{project.title}</h1>
             <p className="case-hero__summary">{project.summary}</p>
+            {project.links?.length ? (
+              <div className="case-hero__links">
+                {project.links.map(link => (
+                  <ArrowLink key={link.href} href={link.href}>{link.label}</ArrowLink>
+                ))}
+              </div>
+            ) : null}
 
             <dl className="meta-grid">
               <div>
@@ -47,8 +55,8 @@ export function Project() {
                 <dd>{project.team ?? 'Independent'}</dd>
               </div>
               <div>
-                <dt>Duration</dt>
-                <dd>{project.duration ?? project.status ?? 'Ongoing'}</dd>
+                <dt>{project.duration ? 'Duration' : 'Status'}</dt>
+                <dd>{project.duration ?? project.status ?? '—'}</dd>
               </div>
             </dl>
           </div>
@@ -165,7 +173,7 @@ export function Project() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
-              {project.status ? (
+              {project.duration && project.status ? (
                 <p style={{ marginTop: 18 }}>
                   <strong>Status:</strong> {project.status}
                 </p>
@@ -175,21 +183,6 @@ export function Project() {
                   This case study is written at the level of engineering problems and approaches. It contains
                   no internal code, architecture, metrics or screenshots.
                 </p>
-              ) : null}
-              {project.links?.length ? (
-                <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 20 }}>
-                  {project.links.map((link) => (
-                    <a
-                      key={link.href}
-                      className="arrow-link"
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                </div>
               ) : null}
             </section>
 

@@ -113,11 +113,20 @@ export function ProjectVisual({ project, variant = 'card', index = 0 }: ProjectV
     )
   }
 
+  const portrait = variant === 'book' && !!project.portraitCover
+  const widths = variant !== 'case' && !portrait ? project.previewWidths : undefined
+  const preview = (width: number) => `/assets/projects/${project.slug}/preview-${width}.webp`
+  // Leave extra pixels for the book's perspective and the rotating hover card.
+  const sizes = variant === 'book'
+    ? '(width < 760px) min(92vw, 55svh), min(52vw, 70svh, 640px)'
+    : 'auto, 640px'
   return (
     <div className={className}>
       <img
-        src={project.cover}
-        alt={project.coverAlt ?? project.title}
+        src={widths?.length ? preview(widths[0]) : portrait ? project.portraitCover : project.cover}
+        srcSet={widths?.map(width => `${preview(width)} ${width}w`).join(', ')}
+        sizes={widths ? sizes : undefined}
+        alt={(portrait ? project.portraitAlt : project.coverAlt) ?? project.title}
         loading={variant === 'case' ? 'eager' : 'lazy'}
       />
     </div>

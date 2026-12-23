@@ -1,7 +1,7 @@
 import { useRef, useState, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
-import { projects } from "../content/projects";
+import { featuredProjects as projects } from "../content/projects";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { ProjectVisual } from "./ui/ProjectVisual";
 import "../styles/project-index.css";
@@ -101,7 +101,7 @@ export function ProjectIndex() {
         <div ref={preview} className="index-preview" aria-hidden="true" data-visible={active !== null}>
           {projects.map((project, index) => (
             <div key={project.slug} data-selected={active === index}>
-              <ProjectVisual project={project} index={index} />
+              <ProjectVisual project={project} index={index} variant="book" />
             </div>
           ))}
         </div>,

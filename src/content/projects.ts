@@ -2,6 +2,291 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    slug: "shawarma",
+    title: "Shawarma Ordering",
+    subtitle: "From a pickup order to the kitchen queue",
+    category: "Full-stack",
+    year: "2026",
+    role: "Product design, frontend and backend",
+    team: "Built for a local shawarma business",
+    duration: "Ongoing",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Go",
+      "PostgreSQL",
+      "Docker",
+      "Playwright",
+      "Telegram Bot API",
+    ],
+    cover: "/assets/projects/shawarma/menu.jpg",
+    previewWidths: [300, 432, 640, 912],
+    coverAlt: "Shawarma ordering menu with categories and product cards",
+    coverFit: "wide",
+    galleryFit: "wide",
+    gallery: [
+      {
+        src: "/assets/projects/shawarma/checkout.png",
+        alt: "Shawarma checkout and pickup details screen",
+        caption: "Checkout without an account: name, phone and a pickup time",
+      },
+      {
+        src: "/assets/projects/shawarma/kitchen.png",
+        alt: "Kitchen order queue dashboard",
+        caption: "The kitchen queue, not a spreadsheet",
+      },
+      {
+        src: "/assets/projects/shawarma/analytics.png",
+        alt: "Owner analytics dashboard",
+        caption: "Owner reporting across stores",
+      },
+    ],
+    summary:
+      "A pickup-ordering application for one business with one or more stores. Customers order, follow a private tracking link, collect their food and pay at the counter. Staff use the kitchen queue; owners manage stores, staff access and reports.",
+    overview:
+      "Customers browse the menu, build an order, choose a pickup time and pay at the counter. They follow the order through a private tracking link instead of creating an account. Staff work from a kitchen queue; owners manage stores, staff access, menus and reports.",
+    problem:
+      "Small food businesses often take orders through phone calls and direct messages. Tickets get rewritten by hand, pickup times collide, and nobody has a reliable view of what is cooking or what was sold. The obvious fix — a marketplace app — takes away the shop’s relationship with its customers and charges for the privilege.",
+    constraints: [
+      "One business, one or more stores, with different staff permissions.",
+      "No online payment in the MVP; customers pay at the counter.",
+      "Customers must not need an account or an app install.",
+      "Russian interface, whole-ruble prices and Moscow business time.",
+      "The demo deployment is not the same thing as a production launch.",
+    ],
+    approach: [
+      "Replaced accounts with a private tracking link that only the customer and the shop can open.",
+      "Separated the customer storefront from the kitchen queue and the owner dashboard.",
+      "Modelled the order as an explicit state machine so every screen agrees on what happens next.",
+      "Added a Telegram bot and an Android kitchen build for staff who do not sit at a computer.",
+      "Documented production launch gates instead of pretending a demo deployment was finished infrastructure.",
+    ],
+    technicalDecisions: [
+      {
+        title: "Private links instead of customer accounts",
+        body: "A customer gets a tracking URL with an unguessable token. It is enough to follow an order and share it with whoever is collecting, without storing another password.",
+      },
+      {
+        title: "One API, three surfaces",
+        body: "The customer storefront, kitchen queue and owner dashboard share a Go HTTP API and PostgreSQL schema, so permissions and order state cannot drift between surfaces.",
+      },
+      {
+        title: "Docker Compose as the development contract",
+        body: "The full stack runs with one command. That kept onboarding, testing and demo deployments consistent across machines.",
+      },
+    ],
+    implementation: [
+      "React 19, TypeScript and Vite frontend with a mobile-first customer flow.",
+      "Go HTTP API with PostgreSQL, migrations, staff roles and store-level access.",
+      "Docker Compose for local development and Playwright end-to-end tests for the ordering path.",
+      "Optional Telegram customer app and test bot, plus a private Android kitchen APK.",
+      "Netlify and Neon demonstration deployment with a documented path to production infrastructure.",
+    ],
+    challenges: [
+      {
+        title: "Order state that survives real life",
+        body: "An order can be edited, delayed, partially prepared or collected by someone else. The state machine had to be strict enough for the kitchen and forgiving enough for the counter.",
+      },
+      {
+        title: "Privacy without an account",
+        body: "A tracking link is convenient, but it is also a secret. The system had to avoid leaking order details through predictable URLs or shared devices.",
+      },
+    ],
+    results: [
+      "A working demonstration deployment with menu, cart, checkout, tracking, kitchen queue, owner dashboard and analytics.",
+      "A test suite covering the ordering path, plus documented operational and production-readiness gaps.",
+      "A product built around the business that already exists, rather than a marketplace that asks it to change.",
+    ],
+    lessons: [
+      "The most useful feature for a small business is often the least glamorous one: a queue that everyone can see.",
+      "A demo deployment is a milestone, not a launch. Writing down the difference keeps the project honest.",
+      "Designing for one shop teaches you more about permissions and state than designing for a fictional million users.",
+    ],
+    links: [
+      {
+        label: "Live demonstration",
+        href: "https://shawarma-ordering.netlify.app/",
+      },
+      { label: "Source code", href: "https://github.com/Jimike110/shawarma-ordering" },
+    ],
+    status:
+      "Demonstration deployment. Production launch gates are documented in the repository.",
+    featured: true,
+    resumeDisplay: true,
+  },
+  {
+    slug: "llm-compare",
+    title: "LLM Compare",
+    subtitle: "One prompt, up to four live responses",
+    category: "Full-stack",
+    year: "2026",
+    role: "Frontend and backend development",
+    stack: ["React 19", "TypeScript", "Node.js", "Vite", "Vitest", "Playwright"],
+    cover: "/assets/projects/llm-compare/comparison.png",
+    previewWidths: [300, 432, 640, 912],
+    coverAlt: "Three language models responding side by side in LLM Compare",
+    coverFit: "phone",
+    gallery: [{
+      src: "/assets/projects/llm-compare/composer.jpg",
+      alt: "LLM Compare with two models selected and an empty question field",
+      caption: "Select the models once, then send the same question to each.",
+    }],
+    summary:
+      "Compare answers from two to four language models as they stream in. Each answer has its own timing, token count, cost estimate and retry control.",
+    overview:
+      "A model can start answering quickly and still finish last. LLM Compare shows both timings alongside the response, so a reader can judge speed, cost and answer quality together.",
+    problem:
+      "Comparing models in separate tabs means repeating prompts and losing track of which conversation produced which answer. A slow or failed request makes the comparison harder to follow.",
+    constraints: [
+      "Each model can finish, stall or fail independently.",
+      "Providers do not always report prices or complete token usage.",
+      "The API key must stay on the server.",
+    ],
+    approach: [
+      "Give each model a separate response column and conversation history.",
+      "Stream partial results immediately and switch to tabs on small screens.",
+      "Let readers stop generation or retry a failed answer without rerunning successful requests.",
+    ],
+    technicalDecisions: [
+      {
+        title: "Independent streams",
+        body: "The Node.js server starts requests in parallel. Each has a separate timeout and cancellation signal, so one slow model cannot hold up the other answers.",
+      },
+      {
+        title: "Missing prices stay unknown",
+        body: "The estimate accounts for cached input and output tokens separately. An answer with incomplete pricing or usage cannot win the lowest-cost comparison.",
+      },
+    ],
+    implementation: [
+      "Render streamed Markdown incrementally, including highlighted code blocks.",
+      "Measure time to first token separately from total duration.",
+      "Test streaming, failure handling and sharing against mock services with Vitest and Playwright.",
+    ],
+    challenges: [
+      {
+        title: "Keeping follow-ups consistent",
+        body: "Only completed answers enter the next prompt. Stopped and failed responses stay visible without becoming part of the model’s history.",
+      },
+      {
+        title: "Sharing without another model call",
+        body: "A shared link opens a saved snapshot. Readers can continue in a separate copy, but the hosting filesystem can lose saved links on redeploy.",
+      },
+    ],
+    results: [
+      "A single submission can produce four independently updating answers.",
+      "Readers can revisit a shared comparison without spending tokens to regenerate it.",
+    ],
+    lessons: [
+      "The first token measures how long a reader waits to start reading. Total time measures how long they wait for a complete answer.",
+      "A missing cost estimate and a zero-cost response need different labels.",
+    ],
+    links: [
+      { label: "Open demo", href: "https://llm-compare-oe9l.onrender.com/" },
+      { label: "Source code", href: "https://github.com/Jimike110/llm_compare" },
+    ],
+    status: "Public demo. The server may take a moment to wake up.",
+    featured: true,
+  },
+  {
+    slug: "kamchatka",
+    title: "Kamchatka Adventures",
+    subtitle: "Booking tours across the Kamchatka Peninsula",
+    category: "Product engineering",
+    year: "2025",
+    role: "Full-stack product engineering",
+    team: "Independent product build",
+    duration: "Six weeks",
+    stack: [
+      "React 18",
+      "TypeScript",
+      "Supabase",
+      "Hono",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    cover: "/assets/projects/kamchatka/home.jpg",
+    coverAlt: "Kamchatka Adventures homepage with a volcanic landscape and tour navigation",
+    portraitCover: "/assets/projects/kamchatka/mobile.jpg",
+    portraitAlt: "The Kamchatka Adventures mobile homepage",
+    coverFit: "wide",
+    gallery: [{
+      src: "/assets/projects/kamchatka/mobile.jpg",
+      alt: "Kamchatka tour discovery on a phone",
+      caption: "The mobile entry point for browsing tours.",
+    }],
+    galleryFit: "phone",
+    summary:
+      "A full booking experience for adventure tours in Kamchatka — catalogue, availability, cart, checkout and a customer account area, not just a landing page.",
+    overview:
+      "Kamchatka Adventures is a mobile-first travel booking product. Visitors browse tours by category, open a service, choose a time slot, add it to a cart and complete a booking. Signed-in customers get a dashboard for bookings, favourites, balance, referrals and settings.",
+    problem:
+      "Tour operators often sell through direct messages and spreadsheets. Availability is confirmed by hand, prices live in different places, and customers have no reliable way to see what they booked.",
+    constraints: [
+      "Mobile-first, because most travel research happens on a phone.",
+      "Russian and English content, with currency and language switching.",
+      "Bookings need time slots, not just a date.",
+      "The product needs an account area without making browsing require an account.",
+    ],
+    approach: [
+      "Separated browsing from booking: anyone can explore, but a booking has an owner.",
+      "Modelled services, time slots, cart and bookings as distinct objects rather than one long form.",
+      "Built a customer dashboard that answers the questions people actually have after paying: what did I book, when is it, and what is left?",
+      "Used a component system rather than bespoke screens for every state.",
+    ],
+    technicalDecisions: [
+      {
+        title: "Supabase for identity and data",
+        body: "Authentication, PostgreSQL and row-level access come from one platform, which kept the backend small enough for a solo build without pretending it was enterprise infrastructure.",
+      },
+      {
+        title: "Hono edge functions for the API layer",
+        body: "Booking logic that should not live in the client runs in small edge functions, close to the user and separate from the UI.",
+      },
+      {
+        title: "Cart before checkout",
+        body: "A cart made it possible to book more than one service in a single journey, and gave the product a natural place to handle pricing and availability together.",
+      },
+    ],
+    implementation: [
+      "React 18, TypeScript and Vite frontend with a mobile-first layout.",
+      "Tailwind CSS v4 and shadcn/ui components for the interface.",
+      "Supabase authentication, PostgreSQL data and storage.",
+      "Hono edge functions for the server-side booking flow.",
+      "Customer dashboard with bookings, favourites, balance, referrals, profile and settings.",
+    ],
+    challenges: [
+      {
+        title: "Availability is a conversation",
+        body: "A time slot is only real if the operator can honour it. The product had to show enough choice to be useful without promising inventory it could not guarantee.",
+      },
+      {
+        title: "A dashboard that earns its place",
+        body: "Account areas often become a list of empty tabs. Each tab had to answer a question a traveller would actually ask after booking.",
+      },
+    ],
+    results: [
+      "A complete booking flow from catalogue to confirmation, with a working customer dashboard.",
+      "A live demonstration deployment with authentication, cart, checkout and account management.",
+      "A product that treats a tour as inventory and a booking as a commitment, not a contact form.",
+    ],
+    lessons: [
+      "A booking product is mostly state: availability, holds, confirmation and cancellation.",
+      "Mobile-first is not a breakpoint. It changes what deserves to be on the first screen.",
+      "A small backend can still be a real backend if the boundaries are clear.",
+    ],
+    links: [
+      {
+        label: "Live demonstration",
+        href: "https://kamchatka-adventures.netlify.app/",
+      },
+      { label: "Source code", href: "https://github.com/Jimike110/Kamchatka" },
+    ],
+    status: "Live demonstration deployment.",
+    featured: true,
+  },
+  {
     slug: "itmo-connect",
     title: "ITMO.Connect",
     subtitle: "A safer way for students to ask for help",
@@ -107,126 +392,12 @@ export const projects: Project[] = [
       "Designing inside someone else’s WebView changes almost every assumption about navigation and session length.",
     ],
     status: "Working prototype — not officially adopted by ITMO.",
-    next: "shawarma",
     featured: true,
-  },
-  {
-    slug: "shawarma",
-    title: "Shawarma Ordering",
-    subtitle: "Pickup ordering for a real shawarma shop",
-    category: "Full-stack",
-    year: "2026",
-    role: "Product design, frontend and backend",
-    team: "Built for a local shawarma business",
-    duration: "Ongoing",
-    stack: [
-      "React 19",
-      "TypeScript",
-      "Vite",
-      "Go",
-      "PostgreSQL",
-      "Docker",
-      "Playwright",
-      "Telegram Bot API",
-    ],
-    cover: "/assets/projects/shawarma/menu.jpg",
-    coverAlt: "Shawarma ordering menu with categories and product cards",
-    coverFit: "wide",
-    galleryFit: "wide",
-    gallery: [
-      {
-        src: "/assets/projects/shawarma/checkout.png",
-        alt: "Shawarma checkout and pickup details screen",
-        caption: "Checkout without an account: name, phone and a pickup time",
-      },
-      {
-        src: "/assets/projects/shawarma/kitchen.png",
-        alt: "Kitchen order queue dashboard",
-        caption: "The kitchen queue, not a spreadsheet",
-      },
-      {
-        src: "/assets/projects/shawarma/analytics.png",
-        alt: "Owner analytics dashboard",
-        caption: "Owner reporting across stores",
-      },
-    ],
-    summary:
-      "A pickup-ordering application for one business with one or more stores. Customers order, follow a private tracking link, collect their food and pay at the counter. Staff use the kitchen queue; owners manage stores, staff access and reports.",
-    overview:
-      "Customers browse the menu, build an order, choose a pickup time and pay at the counter. They follow the order through a private tracking link instead of creating an account. Staff work from a kitchen queue; owners manage stores, staff access, menus and reports.",
-    problem:
-      "Small food businesses often take orders through phone calls and direct messages. Tickets get rewritten by hand, pickup times collide, and nobody has a reliable view of what is cooking or what was sold. The obvious fix — a marketplace app — takes away the shop’s relationship with its customers and charges for the privilege.",
-    constraints: [
-      "One business, one or more stores, with different staff permissions.",
-      "No online payment in the MVP; customers pay at the counter.",
-      "Customers must not need an account or an app install.",
-      "Russian interface, whole-ruble prices and Moscow business time.",
-      "The demo deployment is not the same thing as a production launch.",
-    ],
-    approach: [
-      "Replaced accounts with a private tracking link that only the customer and the shop can open.",
-      "Separated the customer storefront from the kitchen queue and the owner dashboard.",
-      "Modelled the order as an explicit state machine so every screen agrees on what happens next.",
-      "Added a Telegram bot and an Android kitchen build for staff who do not sit at a computer.",
-      "Documented production launch gates instead of pretending a demo deployment was finished infrastructure.",
-    ],
-    technicalDecisions: [
-      {
-        title: "Private links instead of customer accounts",
-        body: "A customer gets a tracking URL with an unguessable token. It is enough to follow an order and share it with whoever is collecting, without storing another password.",
-      },
-      {
-        title: "One API, three surfaces",
-        body: "The customer storefront, kitchen queue and owner dashboard share a Go HTTP API and PostgreSQL schema, so permissions and order state cannot drift between surfaces.",
-      },
-      {
-        title: "Docker Compose as the development contract",
-        body: "The full stack runs with one command. That kept onboarding, testing and demo deployments consistent across machines.",
-      },
-    ],
-    implementation: [
-      "React 19, TypeScript and Vite frontend with a mobile-first customer flow.",
-      "Go HTTP API with PostgreSQL, migrations, staff roles and store-level access.",
-      "Docker Compose for local development and Playwright end-to-end tests for the ordering path.",
-      "Optional Telegram customer app and test bot, plus a private Android kitchen APK.",
-      "Netlify and Neon demonstration deployment with a documented path to production infrastructure.",
-    ],
-    challenges: [
-      {
-        title: "Order state that survives real life",
-        body: "An order can be edited, delayed, partially prepared or collected by someone else. The state machine had to be strict enough for the kitchen and forgiving enough for the counter.",
-      },
-      {
-        title: "Privacy without an account",
-        body: "A tracking link is convenient, but it is also a secret. The system had to avoid leaking order details through predictable URLs or shared devices.",
-      },
-    ],
-    results: [
-      "A working demonstration deployment with menu, cart, checkout, tracking, kitchen queue, owner dashboard and analytics.",
-      "A test suite covering the ordering path, plus documented operational and production-readiness gaps.",
-      "A product built around the business that already exists, rather than a marketplace that asks it to change.",
-    ],
-    lessons: [
-      "The most useful feature for a small business is often the least glamorous one: a queue that everyone can see.",
-      "A demo deployment is a milestone, not a launch. Writing down the difference keeps the project honest.",
-      "Designing for one shop teaches you more about permissions and state than designing for a fictional million users.",
-    ],
-    links: [
-      {
-        label: "Live demonstration",
-        href: "https://shawarma-ordering.netlify.app/",
-      },
-    ],
-    status:
-      "Demonstration deployment. Production launch gates are documented in the repository.",
-    next: "smart-parking",
-    featured: true,
-    resumeDisplay: true,
   },
   {
     slug: "smart-parking",
     title: "Smart Parking",
-    subtitle: "One scan instead of ten minutes of circling",
+    subtitle: "QR parking access in a 48-hour hackathon",
     category: "Hackathon",
     year: "2025",
     role: "Frontend and product",
@@ -286,7 +457,7 @@ export const projects: Project[] = [
       },
     ],
     results: [
-      "A top-three finish at the Sber hackathon as a team result.",
+      "Third place as a team at the Sber × ITMO × Prosto hackathon.",
       "A working driver flow, operator dashboard and QR-based entry and exit demo.",
       "A clearer understanding of how much product work fits into forty-eight hours when the scope is honest.",
     ],
@@ -295,8 +466,8 @@ export const projects: Project[] = [
       "Physical-world software has to account for bad lighting, broken stickers and impatient people.",
       "A narrow problem is easier to explain and easier to finish.",
     ],
+    links: [{ label: "Frontend source", href: "https://github.com/Jimike110/Hackathon-Sber-Prosto-ITMO" }],
     status: "Hackathon prototype.",
-    next: "bankify",
     featured: true,
   },
   {
@@ -320,7 +491,16 @@ export const projects: Project[] = [
       "Plaid",
       "Dwolla",
     ],
-    coverFit: "plate",
+    cover: "/assets/projects/bankify/sign-in.jpg",
+    coverAlt: "Bankify sign-in page with its dashboard illustration",
+    portraitCover: "/assets/projects/bankify/mobile.jpg",
+    portraitAlt: "Bankify account registration on a phone",
+    coverFit: "wide",
+    gallery: [{
+      src: "/assets/projects/bankify/sign-up.jpg",
+      alt: "Bankify registration form for a new account",
+      caption: "The public sign-up form. The dashboard on the right is an illustration.",
+    }],
     summary:
       "A banking platform that pulls every connected account into one place: combined balances, charts, category-filtered transaction history and transfers between banks.",
     overview:
@@ -329,7 +509,7 @@ export const projects: Project[] = [
       "Most people hold accounts in more than one bank. Checking them means opening several apps, each with its own idea of what a transaction history looks like, and moving money between them means retelling the same details in every interface.",
     constraints: [
       "Account data arrives through third-party aggregation, so balances and transactions come on the provider's schedule.",
-      "Transfers move real money and have to be validated before they are sent, not after.",
+      "Transfer details need validation before submission.",
       "The same screen has to stay readable with one account or with several.",
       "Authentication and bank connectivity both depend on external services.",
     ],
@@ -389,114 +569,26 @@ export const projects: Project[] = [
         href: "https://bankify-jimike.vercel.app",
       },
     ],
-    next: "kamchatka",
     featured: true,
     resumeDisplay: true,
-  },
-  {
-    slug: "kamchatka",
-    title: "Kamchatka Adventures",
-    subtitle: "A booking product for a place that sells itself",
-    category: "Product engineering",
-    year: "2025",
-    role: "Full-stack product engineering",
-    team: "Independent product build",
-    duration: "Six weeks",
-    stack: [
-      "React 18",
-      "TypeScript",
-      "Supabase",
-      "Hono",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "shadcn/ui",
-    ],
-    summary:
-      "A full booking experience for adventure tours in Kamchatka — catalogue, availability, cart, checkout and a customer account area, not just a landing page.",
-    overview:
-      "Kamchatka Adventures is a mobile-first travel booking product. Visitors browse tours by category, open a service, choose a time slot, add it to a cart and complete a booking. Signed-in customers get a dashboard for bookings, favourites, balance, referrals and settings.",
-    problem:
-      "Tour operators often sell through direct messages and spreadsheets. Availability is confirmed by hand, prices live in different places, and customers have no reliable way to see what they booked.",
-    constraints: [
-      "Mobile-first, because most travel research happens on a phone.",
-      "Russian and English content, with currency and language switching.",
-      "Bookings need time slots, not just a date.",
-      "The product needs an account area without making browsing require an account.",
-    ],
-    approach: [
-      "Separated browsing from booking: anyone can explore, but a booking has an owner.",
-      "Modelled services, time slots, cart and bookings as distinct objects rather than one long form.",
-      "Built a customer dashboard that answers the questions people actually have after paying: what did I book, when is it, and what is left?",
-      "Used a component system rather than bespoke screens for every state.",
-    ],
-    technicalDecisions: [
-      {
-        title: "Supabase for identity and data",
-        body: "Authentication, PostgreSQL and row-level access come from one platform, which kept the backend small enough for a solo build without pretending it was enterprise infrastructure.",
-      },
-      {
-        title: "Hono edge functions for the API layer",
-        body: "Booking logic that should not live in the client runs in small edge functions, close to the user and separate from the UI.",
-      },
-      {
-        title: "Cart before checkout",
-        body: "A cart made it possible to book more than one service in a single journey, and gave the product a natural place to handle pricing and availability together.",
-      },
-    ],
-    implementation: [
-      "React 18, TypeScript and Vite frontend with a mobile-first layout.",
-      "Tailwind CSS v4 and shadcn/ui components for the interface.",
-      "Supabase authentication, PostgreSQL data and storage.",
-      "Hono edge functions for the server-side booking flow.",
-      "Customer dashboard with bookings, favourites, balance, referrals, profile and settings.",
-    ],
-    challenges: [
-      {
-        title: "Availability is a conversation",
-        body: "A time slot is only real if the operator can honour it. The product had to show enough choice to be useful without promising inventory it could not guarantee.",
-      },
-      {
-        title: "A dashboard that earns its place",
-        body: "Account areas often become a list of empty tabs. Each tab had to answer a question a traveller would actually ask after booking.",
-      },
-    ],
-    results: [
-      "A complete booking flow from catalogue to confirmation, with a working customer dashboard.",
-      "A live demonstration deployment with authentication, cart, checkout and account management.",
-      "A product that treats a tour as inventory and a booking as a commitment, not a contact form.",
-    ],
-    lessons: [
-      "A booking product is mostly state: availability, holds, confirmation and cancellation.",
-      "Mobile-first is not a breakpoint. It changes what deserves to be on the first screen.",
-      "A small backend can still be a real backend if the boundaries are clear.",
-    ],
-    links: [
-      {
-        label: "Live demonstration",
-        href: "https://kamchatka-adventures.netlify.app/",
-      },
-    ],
-    status: "Live demonstration deployment.",
-    next: "avito",
-    featured: true,
   },
   {
     slug: "avito",
     title: "Engineering communication experiences at Avito",
     shortTitle: "Avito",
-    subtitle: "Production frontend inside CRM Growth and Communications",
+    subtitle: "Making notifications easier to use on mobile",
     category: "Professional",
     year: "2026",
     role: "Software Developer",
-    team: "CRM Growth / Communications",
+    team: "Avito",
     duration: "January — October 2026",
     stack: ["React", "TypeScript", "Redux", "Go", "Kotlin"],
     summary:
-      "Production work on the systems behind Avito’s communication channels: a notification-center migration, frontend state resilience, campaign experimentation and mobile usability.",
+      "Frontend work on notifications, campaign experiments and mobile usability at Avito.",
     overview:
-      "From January to October 2026 I worked as a Software Developer in Avito’s CRM Growth and Communications team. The group builds systems behind messaging, campaign management and experimentation. My work focused on React and TypeScript frontend systems, in collaboration with backend engineers working in Go and Kotlin.",
+      "I worked on communication features at Avito. My focus was keeping the interface predictable when users followed a notification, retried an action or returned to a long message.",
     problem:
-      "Communication systems accumulate complexity quietly. A notification center that began inside a monolith becomes hard to change; campaign state grows edge cases; experiments need labels, control groups and attribution that stay consistent across surfaces. None of this is visible to the user until it breaks.",
+      "A delayed update can show an old notification state. On a small screen, a long message can also push the next action out of reach.",
     constraints: [
       "Production code used by real people, with review and release process.",
       "Work spanned frontend and backend boundaries, but ownership was shared.",
@@ -504,18 +596,12 @@ export const projects: Project[] = [
       "Changes had to preserve existing experiment behaviour and analytics.",
     ],
     approach: [
-      "Migrated the mobile Notification Center from a monolithic application into a separate microfrontend.",
       "Improved complex frontend state handling: request deduplication, retries, resets, optimistic updates and stale data.",
       "Worked on campaign A/B testing flows, preserving control-group parameters and handling experiment label changes.",
       "Added campaign attribution to search analytics.",
       "Improved long notification content with sticky actions and an iOS clipping fix.",
-      "Contributed to email-related user journeys and helped launch SBC widgets.",
     ],
     technicalDecisions: [
-      {
-        title: "A microfrontend with a clear boundary",
-        body: "The migration was not just a new bundle. The notification center needed its own release path and a contract with the host application that could survive independent deploys.",
-      },
       {
         title: "State that expects failure",
         body: "Deduplication, retries and optimistic updates are not polish. They are how a notification surface stays coherent when the network and the backend disagree.",
@@ -542,7 +628,6 @@ export const projects: Project[] = [
       },
     ],
     results: [
-      "Contributed to the migration of the mobile Notification Center into a microfrontend.",
       "Shipped improvements to frontend state resilience, campaign experimentation and attribution.",
       "Improved mobile notification usability, including sticky actions and an iOS clipping fix.",
     ],
@@ -554,26 +639,20 @@ export const projects: Project[] = [
     status:
       "January — October 2026. Details are limited to what can be shared publicly; no internal code, metrics or architecture are included.",
     confidential: true,
-    next: "itmo-connect",
-    featured: true,
+    featured: false,
   },
 ];
+
+// Array order drives the work page, chapter order and next-project links.
+export const featuredProjects = projects.filter(project => project.featured);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
 export function getNextProject(slug: string): Project | undefined {
-  const project = getProject(slug);
-  if (!project?.next) return undefined;
-  return getProject(project.next);
+  const index = projects.findIndex(project => project.slug === slug);
+  return index < 0 ? undefined : projects[(index + 1) % projects.length];
 }
 
-export const categories = [
-  "All",
-  "Product engineering",
-  "Full-stack",
-  "Mobile",
-  "Hackathon",
-  "Professional",
-] as const;
+export const categories = ["All", ...new Set(projects.map(project => project.category))] as const;

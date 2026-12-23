@@ -41,6 +41,10 @@ export interface Project {
   stack: string[]
   cover?: string
   coverAlt?: string
+  /** Available widths of the project's preview-{width}.webp thumbnails. */
+  previewWidths?: number[]
+  portraitCover?: string
+  portraitAlt?: string
   /** How the cover should be framed: a tall phone screen, a wide crop, a square artefact, or a typographic plate. */
   coverFit?: 'phone' | 'wide' | 'square' | 'plate'
   /** Optional set of phone screens shown together as a triptych cover. */
@@ -58,10 +62,9 @@ export interface Project {
   results: string[]
   lessons: string[]
   links?: ProjectLink[]
-  next?: string
   confidential?: boolean
   status?: string
-  featured?: boolean
+  featured: boolean
   resumeDisplay?: boolean
 }
 
@@ -129,6 +132,6 @@ export interface ArchiveProject {
   category: string
   year: string
   summary: string
-  image: string
+  image?: string
   href: string
 }

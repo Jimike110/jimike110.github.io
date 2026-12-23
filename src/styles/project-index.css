@@ -191,7 +191,8 @@
 }
 
 .index-preview > [data-selected="true"] { opacity: 1; }
-.index-preview .pv { width: 100%; height: 100%; border: none; }
+.index-preview .pv { width: 100%; height: 100%; border: none; margin: 0; }
+.index-preview .pv__plate-title { display: block; }
 .index-preview .pv__phones { gap: 6px; padding: 4%; }
 .index-preview .pv__plate { padding: 24px; }
 .index-preview .pv__plate-title { font-size: 25px; }
